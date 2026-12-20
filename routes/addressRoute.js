@@ -1,0 +1,221 @@
+const { Router } = require("express");
+const addresses = Router();
+
+const {
+  createAddress,
+  getAddresses,
+  getAddressById,
+  updateAddress,
+  deleteAddress,
+  getAddressesByUser,
+} = require("../controllers/address.controller");
+
+/**
+ * @swagger
+ * tags:
+ *   - name: Addresses
+ *     description: "Manzillar uchun API endpointlari"
+ */
+
+/**
+ * @swagger
+ * /addresses/create:
+ *   post:
+ *     summary: "Yangi manzil qo'shish"
+ *     tags: [Addresses]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [user_id, city, street]
+ *             properties:
+ *               user_id:
+ *                 type: string
+ *                 description: "Foydalanuvchi ID si"
+ *               city:
+ *                 type: string
+ *                 maxLength: 60
+ *                 description: "Shahar"
+ *               district:
+ *                 type: string
+ *                 maxLength: 60
+ *                 description: "Tuman"
+ *               street:
+ *                 type: string
+ *                 maxLength: 120
+ *                 description: "Ko'cha"
+ *               house_number:
+ *                 type: string
+ *                 maxLength: 10
+ *                 description: "Uy raqami"
+ *               postal_code:
+ *                 type: string
+ *                 maxLength: 10
+ *                 description: "Pochta indeksi"
+ *               is_default:
+ *                 type: boolean
+ *                 description: "Asosiy manzilmi"
+ *     responses:
+ *       '201':
+ *         description: "Manzil qo'shildi"
+ *       '400':
+ *         description: "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+addresses.post("/create", createAddress);
+
+/**
+ * @swagger
+ * /addresses/getAll:
+ *   get:
+ *     summary: "Barcha manzillarni olish"
+ *     tags: [Addresses]
+ *     responses:
+ *       '200':
+ *         description: "Ro'yxat qaytarildi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+addresses.get("/getAll", getAddresses);
+
+/**
+ * @swagger
+ * /addresses/getById/{id}:
+ *   get:
+ *     summary: "Manzilni ID bo'yicha olish"
+ *     tags: [Addresses]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         description: "Manzil ID si"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Manzil topildi"
+ *       '400':
+ *         description: "Noto'g'ri ID formati"
+ *       '404':
+ *         description: "Manzil topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+addresses.get("/getById/:id", getAddressById);
+
+/**
+ * @swagger
+ * /addresses/getByUser/{userId}:
+ *   get:
+ *     summary: "Foydalanuvchining manzillarini olish"
+ *     tags: [Addresses]
+ *     parameters:
+ *       - in: path
+ *         name: userId
+ *         description: "userId"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Muvaffaqiyatli bajarildi"
+ *       '400':
+ *         description: "Noto'g'ri ID formati"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+addresses.get("/getByUser/:userId", getAddressesByUser);
+
+/**
+ * @swagger
+ * /addresses/updateById/{id}:
+ *   put:
+ *     summary: "Manzilni yangilash (kamida bitta maydon)"
+ *     tags: [Addresses]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         description: "Manzil ID si"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               user_id:
+ *                 type: string
+ *                 description: "Foydalanuvchi ID si"
+ *               city:
+ *                 type: string
+ *                 maxLength: 60
+ *                 description: "Shahar"
+ *               district:
+ *                 type: string
+ *                 maxLength: 60
+ *                 description: "Tuman"
+ *               street:
+ *                 type: string
+ *                 maxLength: 120
+ *                 description: "Ko'cha"
+ *               house_number:
+ *                 type: string
+ *                 maxLength: 10
+ *                 description: "Uy raqami"
+ *               postal_code:
+ *                 type: string
+ *                 maxLength: 10
+ *                 description: "Pochta indeksi"
+ *               is_default:
+ *                 type: boolean
+ *                 description: "Asosiy manzilmi"
+ *     responses:
+ *       '200':
+ *         description: "Manzil yangilandi"
+ *       '400':
+ *         description: "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+ *       '404':
+ *         description: "Manzil topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+addresses.put("/updateById/:id", updateAddress);
+
+/**
+ * @swagger
+ * /addresses/deleteById/{id}:
+ *   delete:
+ *     summary: "Manzilni o'chirish"
+ *     tags: [Addresses]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         description: "Manzil ID si"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Manzil o'chirildi"
+ *       '400':
+ *         description: "Noto'g'ri ID formati"
+ *       '404':
+ *         description: "Manzil topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+addresses.delete("/deleteById/:id", deleteAddress);
+
+module.exports = { addresses };
