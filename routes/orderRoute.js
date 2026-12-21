@@ -136,32 +136,6 @@ orders.get("/search", searchOrder);
 
 /**
  * @swagger
- * /orders/search/{name}:
- *   get:
- *     summary: "Buyurtmalarni qidirish"
- *     tags: [Orders]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Status, foydalanuvchi, manzil, kupon kodi yoki ID"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '400':
- *         description: "Noto'g'ri qidiruv so'rovi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-orders.get("/search/:name", searchOrder);
-
-/**
- * @swagger
  * /orders/getByUser/{userId}:
  *   get:
  *     summary: "Foydalanuvchining buyurtmalarini olish"

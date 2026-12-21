@@ -200,29 +200,6 @@ users.get("/search", searchUser);
 
 /**
  * @swagger
- * /users/search/{name}:
- *   get:
- *     summary: "Foydalanuvchilarni qidirish"
- *     tags: [Users]
- *     parameters:
- *       - in: path
- *         name: name
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Qidiruv natijalari"
- *       '404':
- *         description: "Bunday foydalanuvchi topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-users.get("/search/:name", searchUser);
-
-/**
- * @swagger
  * /users/updateById/{id}:
  *   put:
  *     summary: "Foydalanuvchini yangilash (kamida bitta maydon)"

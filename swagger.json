@@ -143,36 +143,6 @@
         }
       }
     },
-    "/warehouses/search/{name}": {
-      "get": {
-        "summary": "Tavar qidirish",
-        "tags": [
-          "Warehouses"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Qidiruv so'zi (name)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/warehouses/updateById/{id}": {
       "put": {
         "summary": "tavar yangilash",
@@ -468,35 +438,6 @@
         }
       }
     },
-    "/users/search/{name}": {
-      "get": {
-        "summary": "Foydalanuvchilarni qidirish",
-        "tags": [
-          "Users"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Qidiruv natijalari"
-          },
-          "404": {
-            "description": "Bunday foydalanuvchi topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/users/updateById/{id}": {
       "put": {
         "summary": "Foydalanuvchini yangilash (kamida bitta maydon)",
@@ -736,36 +677,6 @@
         }
       }
     },
-    "/tags/search/{name}": {
-      "get": {
-        "summary": "Teg qidirish",
-        "tags": [
-          "Tags"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Qidiruv so'zi (name)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/tags/updateById/{id}": {
       "put": {
         "summary": "Tegni yangilash (kamida bitta maydon)",
@@ -966,39 +877,6 @@
           {
             "in": "query",
             "name": "query",
-            "description": "Izoh matni, foydalanuvchi, mahsulot nomi yoki ID",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/reviews/search/{name}": {
-      "get": {
-        "summary": "Sharhlarni qidirish",
-        "tags": [
-          "Reviews"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
             "description": "Izoh matni, foydalanuvchi, mahsulot nomi yoki ID",
             "required": true,
             "schema": {
@@ -1284,39 +1162,6 @@
           {
             "in": "query",
             "name": "query",
-            "description": "Mahsulot nomi, teg nomi yoki ID",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/product-tags/search/{name}": {
-      "get": {
-        "summary": "Mahsulot teglarini qidirish",
-        "tags": [
-          "ProductTags"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
             "description": "Mahsulot nomi, teg nomi yoki ID",
             "required": true,
             "schema": {
@@ -1631,36 +1476,6 @@
           },
           "400": {
             "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/products/search/{name}": {
-      "get": {
-        "summary": "Mahsulot qidirish",
-        "tags": [
-          "Products"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Qidiruv so'zi (name, description)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
           },
           "404": {
             "description": "Hech narsa topilmadi"
@@ -2007,39 +1822,6 @@
         }
       }
     },
-    "/payments/search/{name}": {
-      "get": {
-        "summary": "To'lovlarni qidirish",
-        "tags": [
-          "Payments"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Method, status, transaction_code yoki order_id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/payments/updateById/{id}": {
       "put": {
         "summary": "To'lovni yangilash (kamida bitta maydon)",
@@ -2295,39 +2077,6 @@
           {
             "in": "query",
             "name": "query",
-            "description": "Status, foydalanuvchi, manzil, kupon kodi yoki ID",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/orders/search/{name}": {
-      "get": {
-        "summary": "Buyurtmalarni qidirish",
-        "tags": [
-          "Orders"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
             "description": "Status, foydalanuvchi, manzil, kupon kodi yoki ID",
             "required": true,
             "schema": {
@@ -2632,39 +2381,6 @@
         }
       }
     },
-    "/order-items/search/{name}": {
-      "get": {
-        "summary": "Buyurtma elementlarini qidirish",
-        "tags": [
-          "OrderItems"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Mahsulot nomi yoki order_id/product_id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/order-items/getByOrder/{orderId}": {
       "get": {
         "summary": "Buyurtma bo'yicha elementlarni olish",
@@ -2931,39 +2647,6 @@
           {
             "in": "query",
             "name": "query",
-            "description": "Mahsulot nomi, ombor nomi/shahri yoki ID",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/inventory/search/{name}": {
-      "get": {
-        "summary": "Zaxiralarni qidirish",
-        "tags": [
-          "Inventory"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
             "description": "Mahsulot nomi, ombor nomi/shahri yoki ID",
             "required": true,
             "schema": {
@@ -3294,36 +2977,6 @@
         }
       }
     },
-    "/coupons/search/{name}": {
-      "get": {
-        "summary": "Kupon qidirish",
-        "tags": [
-          "Coupons"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Qidiruv so'zi (code)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/coupons/updateById/{id}": {
       "put": {
         "summary": "Kuponni yangilash (kamida bitta maydon)",
@@ -3577,36 +3230,6 @@
         }
       }
     },
-    "/categories/search/{name}": {
-      "get": {
-        "summary": "Kategoriya qidirish",
-        "tags": [
-          "Categories"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Qidiruv so'zi (name, slug)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/categories/updateById/{id}": {
       "put": {
         "summary": "Kategoriyani yangilash (kamida bitta maydon)",
@@ -3814,39 +3437,6 @@
           {
             "in": "query",
             "name": "query",
-            "description": "Foydalanuvchi ismi/email, mahsulot nomi yoki ID",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/cart-items/search/{name}": {
-      "get": {
-        "summary": "Savat elementlarini qidirish",
-        "tags": [
-          "CartItems"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
             "description": "Foydalanuvchi ismi/email, mahsulot nomi yoki ID",
             "required": true,
             "schema": {
@@ -4158,36 +3748,6 @@
         }
       }
     },
-    "/brands/search/{name}": {
-      "get": {
-        "summary": "Brend qidirish",
-        "tags": [
-          "Brands"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "description": "Qidiruv so'zi (name, country)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
     "/brands/updateById/{id}": {
       "put": {
         "summary": "Brendni yangilash (kamida bitta maydon)",
@@ -4412,39 +3972,6 @@
           {
             "in": "query",
             "name": "query",
-            "description": "Qidiruv so'zi (city, district, street, house_number, postal_code)",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Natijalar qaytarildi"
-          },
-          "400": {
-            "description": "Noto'g'ri qidiruv so'rovi"
-          },
-          "404": {
-            "description": "Hech narsa topilmadi"
-          },
-          "500": {
-            "description": "Ichki server xatosi"
-          }
-        }
-      }
-    },
-    "/addresses/search/{name}": {
-      "get": {
-        "summary": "Manzil qidirish",
-        "tags": [
-          "Addresses"
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
             "description": "Qidiruv so'zi (city, district, street, house_number, postal_code)",
             "required": true,
             "schema": {

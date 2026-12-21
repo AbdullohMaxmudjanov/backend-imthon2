@@ -117,30 +117,6 @@ tags.get("/search", searchTag);
 
 /**
  * @swagger
- * /tags/search/{name}:
- *   get:
- *     summary: "Teg qidirish"
- *     tags: [Tags]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (name)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-tags.get("/search/:name", searchTag);
-
-/**
- * @swagger
  * /tags/updateById/{id}:
  *   put:
  *     summary: "Tegni yangilash (kamida bitta maydon)"

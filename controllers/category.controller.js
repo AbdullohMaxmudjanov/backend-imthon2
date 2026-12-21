@@ -2,6 +2,25 @@ const mongoose = require("mongoose");
 const { Category } = require("../model/categorySchema");
 const { categoryValidationSchema, updateCategoryValidationSchema } = require("../validation/categoryValidation");
 
+const hasCategoryCycle = async (categoryId, nextParentId) => {
+  const targetId = String(categoryId);
+  const visited = new Set([targetId]);
+  let currentId = String(nextParentId);
+
+  while (currentId) {
+    if (visited.has(currentId)) {
+      return currentId === targetId;
+    }
+    visited.add(currentId);
+    const parent = await Category.findById(currentId).select("parent_id").lean();
+    if (!parent || !parent.parent_id) {
+      return false;
+    }
+    currentId = String(parent.parent_id);
+  }
+  return false;
+};
+
 const createCategory = async (req, res) => {
   try {
     const { error: validationError, value } = categoryValidationSchema.validate(req.body, {
@@ -122,6 +141,12 @@ const updateCategory = async (req, res) => {
         message: "parent_id bo'yicha kategoriya topilmadi",
       });
     }
+    if (req.body.parent_id && (await hasCategoryCycle(id, req.body.parent_id))) {
+      return res.status(400).json({
+        success: false,
+        message: "Kategoriyalar orasida sikl (A -> B -> A) hosil bo'lishi mumkin emas",
+      });
+    }
     const updated = await Category.findByIdAndUpdate(id, req.body, {
       returnDocument: "after",
       runValidators: true,
@@ -181,7 +206,7 @@ const deleteCategory = async (req, res) => {
 
 const searchCategory = async (req, res) => {
   try {
-    const rawQuery = req.query.query ?? req.params.name;
+    const rawQuery = req.query.query;
     const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
     if (!query) {
       return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });

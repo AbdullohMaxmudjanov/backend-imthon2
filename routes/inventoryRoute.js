@@ -125,32 +125,6 @@ inventory.get("/search", searchInventory);
 
 /**
  * @swagger
- * /inventory/search/{name}:
- *   get:
- *     summary: "Zaxiralarni qidirish"
- *     tags: [Inventory]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Mahsulot nomi, ombor nomi/shahri yoki ID"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '400':
- *         description: "Noto'g'ri qidiruv so'rovi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-inventory.get("/search/:name", searchInventory);
-
-/**
- * @swagger
  * /inventory/getByProduct/{productId}:
  *   get:
  *     summary: "Mahsulot zaxirasini omborlar bo'yicha olish"

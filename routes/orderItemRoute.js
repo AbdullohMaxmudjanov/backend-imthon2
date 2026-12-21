@@ -127,32 +127,6 @@ orderItems.get("/search", searchOrderItem);
 
 /**
  * @swagger
- * /order-items/search/{name}:
- *   get:
- *     summary: "Buyurtma elementlarini qidirish"
- *     tags: [OrderItems]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Mahsulot nomi yoki order_id/product_id"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '400':
- *         description: "Noto'g'ri qidiruv so'rovi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-orderItems.get("/search/:name", searchOrderItem);
-
-/**
- * @swagger
  * /order-items/getByOrder/{orderId}:
  *   get:
  *     summary: "Buyurtma bo'yicha elementlarni olish"

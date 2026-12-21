@@ -157,7 +157,7 @@ const deleteBrand = async (req, res) => {
 
 const searchBrand = async (req, res) => {
   try {
-    const rawQuery = req.query.query ?? req.params.name;
+    const rawQuery = req.query.query;
     const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
     if (!query) {
       return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });

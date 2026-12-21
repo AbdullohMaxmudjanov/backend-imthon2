@@ -127,30 +127,6 @@ warehouses.get("/search", searchWarehouse);
 
 /**
  * @swagger
- * /warehouses/search/{name}:
- *   get:
- *     summary: "Tavar qidirish"
- *     tags: [Warehouses]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (name)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-warehouses.get("/search/:name", searchWarehouse);
-
-/**
- * @swagger
  * /warehouses/updateById/{id}:
  *   put:
  *     summary: "tavar yangilash"

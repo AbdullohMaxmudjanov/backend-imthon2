@@ -130,30 +130,6 @@ categories.get("/search", searchCategory);
 
 /**
  * @swagger
- * /categories/search/{name}:
- *   get:
- *     summary: "Kategoriya qidirish"
- *     tags: [Categories]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (name, slug)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-categories.get("/search/:name", searchCategory);
-
-/**
- * @swagger
  * /categories/updateById/{id}:
  *   put:
  *     summary: "Kategoriyani yangilash (kamida bitta maydon)"

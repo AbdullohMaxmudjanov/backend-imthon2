@@ -173,7 +173,7 @@ const updateUser = async (req, res) => {
 
 const searchUser = async (req, res) => {
   try {
-    const rawQuery = req.query.query ?? req.params.name;
+    const rawQuery = req.query.query;
     const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
 
     if (!query) {

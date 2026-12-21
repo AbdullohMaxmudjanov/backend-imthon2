@@ -125,30 +125,6 @@ brands.get("/search", searchBrand);
 
 /**
  * @swagger
- * /brands/search/{name}:
- *   get:
- *     summary: "Brend qidirish"
- *     tags: [Brands]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (name, country)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-brands.get("/search/:name", searchBrand);
-
-/**
- * @swagger
  * /brands/updateById/{id}:
  *   put:
  *     summary: "Brendni yangilash (kamida bitta maydon)"

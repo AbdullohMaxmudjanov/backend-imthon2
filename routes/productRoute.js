@@ -140,30 +140,6 @@ products.get("/search", searchProduct);
 
 /**
  * @swagger
- * /products/search/{name}:
- *   get:
- *     summary: "Mahsulot qidirish"
- *     tags: [Products]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (name, description)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-products.get("/search/:name", searchProduct);
-
-/**
- * @swagger
  * /products/getByCategory/{categoryId}:
  *   get:
  *     summary: "Kategoriya bo'yicha mahsulotlarni olish"

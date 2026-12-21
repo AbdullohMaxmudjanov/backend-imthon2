@@ -138,30 +138,6 @@ coupons.get("/search", searchCoupon);
 
 /**
  * @swagger
- * /coupons/search/{name}:
- *   get:
- *     summary: "Kupon qidirish"
- *     tags: [Coupons]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (code)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-coupons.get("/search/:name", searchCoupon);
-
-/**
- * @swagger
  * /coupons/updateById/{id}:
  *   put:
  *     summary: "Kuponni yangilash (kamida bitta maydon)"

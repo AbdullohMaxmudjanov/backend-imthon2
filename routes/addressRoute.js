@@ -138,32 +138,6 @@ addresses.get("/search", searchAddress);
 
 /**
  * @swagger
- * /addresses/search/{name}:
- *   get:
- *     summary: "Manzil qidirish"
- *     tags: [Addresses]
- *     parameters:
- *       - in: path
- *         name: name
- *         description: "Qidiruv so'zi (city, district, street, house_number, postal_code)"
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: "Natijalar qaytarildi"
- *       '400':
- *         description: "Noto'g'ri qidiruv so'rovi"
- *       '404':
- *         description: "Hech narsa topilmadi"
- *       '500':
- *         description: "Ichki server xatosi"
- */
-
-addresses.get("/search/:name", searchAddress);
-
-/**
- * @swagger
  * /addresses/getByUser/{userId}:
  *   get:
  *     summary: "Foydalanuvchining manzillarini olish"
