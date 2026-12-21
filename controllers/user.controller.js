@@ -5,7 +5,15 @@ const jwt = require("jsonwebtoken");
 
 const postRegister = async (req, res) => {
   try {
-    const { first_name, last_name, email, phone_number, password, birth_date, is_active } = req.body;
+    const {
+      first_name,
+      last_name,
+      email,
+      phone_number, 
+      password,
+      birth_date,
+      is_active 
+    } = req.body;
 
     const existingUser = await User.findOne({ email });
 
@@ -33,6 +41,13 @@ const postRegister = async (req, res) => {
     });
   } catch (error) {
     console.error("Foydalanuvchi ro'yxatdan o'tishda xatolik:", error);
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || error.keyValue || {})[0] || "field";
+      return res.status(409).json({
+        success: false,
+        message: `Bu ${field} bilan foydalanuvchi allaqachon mavjud`,
+      });
+    }
     return res.status(500).json({
       success: false,
       message: "Serverda xatolik: Ro'yxatdan o'tishda xato yuz berdi",
@@ -101,7 +116,14 @@ const updateUser = async (req, res) => {
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({ message: "Invalid user ID" });
     }
-    const { first_name, last_name, email, phone_number, password, birth_date, is_active } = req.body;
+    const { 
+      first_name,
+      last_name, email,
+      phone_number,
+      password,
+      birth_date,
+      is_active
+    } = req.body;
 
     const updateData = {
       first_name,

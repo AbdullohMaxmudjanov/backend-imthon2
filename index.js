@@ -54,6 +54,19 @@ async function connectToDB() {
       family: 4,
     });
     console.log("MongoDB is connected!");
+
+    // Clean up stale indexes from older schema versions (e.g. username_1).
+    try {
+      const usersCollection = mongoose.connection.db.collection("users");
+      const indexes = await usersCollection.indexes();
+      const staleUsernameIndex = indexes.find((idx) => idx.name === "username_1");
+      if (staleUsernameIndex) {
+        await usersCollection.dropIndex("username_1");
+        console.log("Dropped stale users.username_1 index");
+      }
+    } catch (indexError) {
+      console.error("Index cleanup warning:", indexError.message);
+    }
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
     console.error(
