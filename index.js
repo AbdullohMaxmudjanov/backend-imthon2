@@ -38,6 +38,17 @@ const swaggerOptions = {
 const swaggerDocs = swaggerJsdoc(swaggerOptions);
 app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerDocs));
 
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api-docs")) return next();
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      success: false,
+      message: "Ma'lumotlar bazasi bilan aloqa yo'q. Iltimos, keyinroq urinib ko'ring.",
+    });
+  }
+  next();
+});
+
 mongoose.set("bufferCommands", false);
 
 async function connectToDB() {
@@ -81,8 +92,6 @@ mongoose.connection.on("disconnected", () => {
 mongoose.connection.on("error", (err) => {
   console.error("MongoDB error:", err.message);
 });
-
-connectToDB();
 
 const { users } = require("./routes/userRoute");
 app.use("/users", users);
@@ -129,8 +138,28 @@ app.use("/reviews", reviews);
 const { payments } = require("./routes/paymentRoute");
 app.use("/payments", payments);
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server is running at http://localhost:${PORT}`);
-  console.log(`Swagger docs at http://localhost:${PORT}/api-docs`);
+app.use((error, req, res, next) => {
+  if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
+    return res.status(400).json({
+      success: false,
+      message: "Noto'g'ri JSON format. So'rov tanasini tekshiring.",
+    });
+  }
+  console.error("Unhandled error:", error);
+  return res.status(500).json({
+    success: false,
+    message: "Serverda ichki xatolik yuz berdi",
+  });
 });
+
+const PORT = process.env.PORT || 3000;
+connectToDB()
+  .catch((error) => {
+    console.error("Startup DB connection error:", error.message);
+  })
+  .finally(() => {
+    app.listen(PORT, () => {
+      console.log(`Server is running at http://localhost:${PORT}`);
+      console.log(`Swagger docs at http://localhost:${PORT}/api-docs`);
+    });
+  });

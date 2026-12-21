@@ -154,6 +154,13 @@ const updateUser = async (req, res) => {
     res.json({ message: "User updated successfully", updatedUser });
   } catch (error) {
     console.error(error);
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || error.keyValue || {})[0] || "field";
+      return res.status(409).json({
+        success: false,
+        message: `Bu ${field} bilan foydalanuvchi allaqachon mavjud`,
+      });
+    }
     res.status(500).json({ message: "Internal server error" });
   }
 };
