@@ -34,7 +34,7 @@ const {
  *               parent_id:
  *                 type: string
  *                 nullable: true
- *                 description: "Ota kategoriya ID si (bo'lmasa null)"
+ *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
  *               name:
  *                 type: string
  *                 maxLength: 80
@@ -144,7 +144,7 @@ categories.get("/search/:name", searchCategory);
  *               parent_id:
  *                 type: string
  *                 nullable: true
- *                 description: "Ota kategoriya ID si (bo'lmasa null)"
+ *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
  *               name:
  *                 type: string
  *                 maxLength: 80

@@ -532,9 +532,6 @@
           "200": {
             "description": "Foydalanuvchi o'chirildi"
           },
-          "400": {
-            "description": "Noto'g'ri ID formati"
-          },
           "404": {
             "description": "Foydalanuvchi topilmadi"
           },
@@ -2893,7 +2890,7 @@
                   "parent_id": {
                     "type": "string",
                     "nullable": true,
-                    "description": "Ota kategoriya ID si (bo'lmasa null)"
+                    "description": "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
                   },
                   "name": {
                     "type": "string",
@@ -3032,7 +3029,7 @@
                   "parent_id": {
                     "type": "string",
                     "nullable": true,
-                    "description": "Ota kategoriya ID si (bo'lmasa null)"
+                    "description": "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
                   },
                   "name": {
                     "type": "string",
