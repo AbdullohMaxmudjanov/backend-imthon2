@@ -11,7 +11,51 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 
-app.use(express.json());
+// JSON parser that tolerates one common Swagger typo: an extra quote after a value.
+// Example: {"user_id": "abc""} -> {"user_id": "abc"}
+app.use((req, res, next) => {
+  if (!req.is("application/json")) return next();
+
+  let raw = "";
+  req.setEncoding("utf8");
+  req.on("data", (chunk) => {
+    raw += chunk;
+  });
+  req.on("error", next);
+  req.on("end", () => {
+    if (!raw.trim()) {
+      req.body = {};
+      return next();
+    }
+    if (raw.length > 100 * 1024) {
+      const error = new Error("request entity too large");
+      error.status = 413;
+      return next(error);
+    }
+
+    try {
+      req.body = JSON.parse(raw);
+      return next();
+    } catch (parseError) {
+      const repaired = raw.replace(/("(?:\\.|[^"\\])*")\s*"(?=\s*[,}])/g, "$1");
+      if (repaired !== raw) {
+        try {
+          req.body = JSON.parse(repaired);
+          console.warn(`JSON tuzatildi (qo'shimcha ") ${req.method} ${req.originalUrl}`);
+          return next();
+        } catch (repairedError) {
+          // fall through to the normal 400 response below
+        }
+      }
+
+      const error = new SyntaxError(parseError.message);
+      error.status = 400;
+      error.type = "entity.parse.failed";
+      error.body = raw;
+      return next(error);
+    }
+  });
+});
 app.use(
   cors({
     origin: ["http://localhost:3000", "http://localhost:3001"],
@@ -156,7 +200,7 @@ app.use((error, req, res, next) => {
   if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
     return res.status(400).json({
       success: false,
-      message: "Noto'g'ri JSON format. So'rov tanasini tekshiring.",
+      message: "Noto'g'ri JSON formati. Qo'shimcha \" belgisi, vergul yoki yopilmagan qavs bor-yo'qligini tekshiring.",
     });
   }
   console.error("Unhandled error:", error);
