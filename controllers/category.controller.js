@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const { Category } = require("../model/categorySchema");
+const { User } = require("../model/userSchema");
 const { categoryValidationSchema, updateCategoryValidationSchema } = require("../validation/categoryValidation");
 
 const createCategory = async (req, res) => {
@@ -18,11 +19,11 @@ const createCategory = async (req, res) => {
 
     if (
       req.body.parent_id &&
-      (!mongoose.isValidObjectId(req.body.parent_id) || !(await Category.exists({ _id: req.body.parent_id })))
+      (!mongoose.isValidObjectId(req.body.parent_id) || !(await User.exists({ _id: req.body.parent_id })))
     ) {
       return res.status(400).json({
         success: false,
-        message: "parent_id bo'yicha ma'lumot topilmadi",
+        message: "parent_id bo'yicha foydalanuvchi topilmadi",
       });
     }
     const newCategory = await Category.create(req.body);
@@ -54,8 +55,7 @@ const createCategory = async (req, res) => {
 
 const getCategories = async (req, res) => {
   try {
-    const items = await Category.find({})
-      .populate("parent_id");
+    const items = await Category.find({});
     return res.json({
       success: true,
       message: "Barcha kategoriyalar ro'yxati",
@@ -76,8 +76,7 @@ const getCategoryById = async (req, res) => {
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({ success: false, message: "Noto'g'ri ID formati" });
     }
-    const item = await Category.findById(id)
-      .populate("parent_id");
+    const item = await Category.findById(id);
     if (!item) {
       return res.status(404).json({ success: false, message: "Kategoriya topilmadi" });
     }
@@ -111,11 +110,11 @@ const updateCategory = async (req, res) => {
     }
     if (
       req.body.parent_id &&
-      (!mongoose.isValidObjectId(req.body.parent_id) || !(await Category.exists({ _id: req.body.parent_id })))
+      (!mongoose.isValidObjectId(req.body.parent_id) || !(await User.exists({ _id: req.body.parent_id })))
     ) {
       return res.status(400).json({
         success: false,
-        message: "parent_id bo'yicha ma'lumot topilmadi",
+        message: "parent_id bo'yicha foydalanuvchi topilmadi",
       });
     }
     const updated = await Category.findByIdAndUpdate(id, req.body, {
@@ -187,8 +186,7 @@ const searchCategory = async (req, res) => {
         { name: { $regex: safeQuery, $options: "i" } },
         { slug: { $regex: safeQuery, $options: "i" } },
       ],
-    })
-      .populate("parent_id");
+    });
     if (result.length === 0) {
       return res.status(404).json({ success: false, message: "Bunday kategoriya topilmadi" });
     }

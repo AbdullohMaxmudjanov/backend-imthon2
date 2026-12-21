@@ -38,7 +38,7 @@ const {
  *                 type: string
  *                 nullable: true
  *                 example: null
- *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring, null yoki getAll dan olingan _id)"
+ *                 description: "Foydalanuvchi ID si (24 belgili string: user/_id; ixtiyoriy: bo'sh qoldiring yoki null)"
  *               name:
  *                 type: string
  *                 maxLength: 80
@@ -149,7 +149,7 @@ categories.get("/search/:name", searchCategory);
  *                 type: string
  *                 nullable: true
  *                 example: null
- *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring, null yoki getAll dan olingan _id)"
+ *                 description: "Foydalanuvchi ID si (24 belgili string: user/_id; ixtiyoriy: bo'sh qoldiring yoki null)"
  *               name:
  *                 type: string
  *                 maxLength: 80
