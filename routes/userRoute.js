@@ -11,6 +11,30 @@ const {
   deleteUser,
 } = require("../controllers/user.controller");
 
+const {
+  userValidationSchema,
+  updateUserValidationSchema,
+  loginValidationSchema,
+} = require("../validation/userValidation");
+
+const validate = (schema) => (req, res, next) => {
+  const { error, value } = schema.validate(req.body, {
+    abortEarly: false,
+    stripUnknown: true,
+  });
+
+  if (error) {
+    return res.status(400).json({
+      success: false,
+      message: "Validatsiya xatosi",
+      errors: error.details.map((detail) => detail.message),
+    });
+  }
+
+  req.body = value;
+  next();
+};
+
 /**
  * @swagger
  * tags:
@@ -55,8 +79,9 @@ const {
  *                 description: "Parol (kamida 8 ta belgi, harf va raqam)"
  *               birth_date:
  *                 type: string
- *                 format: date
- *                 description: "Tug'ilgan sana (stirnig)"
+ *                 pattern: "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$"
+ *                 example: "19-08-2011"
+ *                 description: "Tug'ilgan sana (string, DD-MM-YYYY)"
  *               is_active:
  *                 type: boolean
  *                 description: "Akkaunt faolmi"
@@ -69,7 +94,7 @@ const {
  *         description: "Ichki server xatosi"
  */
 
-users.post("/register", postRegister);
+users.post("/register", validate(userValidationSchema), postRegister);
 
 /**
  * @swagger
@@ -101,7 +126,7 @@ users.post("/register", postRegister);
  *         description: "Ichki server xatosi"
  */
 
-users.post("/login", postLogin);
+users.post("/login", validate(loginValidationSchema), postLogin);
 
 /**
  * @swagger
@@ -210,8 +235,9 @@ users.get("/search/:name", searchUser);
  *                 description: "Parol (kamida 8 ta belgi, harf va raqam)"
  *               birth_date:
  *                 type: string
- *                 format: date
- *                 description: "Tug'ilgan sana (YYYY-MM-DD)"
+ *                 pattern: "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$"
+ *                 example: "19-08-2011"
+ *                 description: "Tug'ilgan sana (string, DD-MM-YYYY)"
  *               is_active:
  *                 type: boolean
  *                 description: "Akkaunt faolmi"
@@ -228,7 +254,7 @@ users.get("/search/:name", searchUser);
  *         description: "Ichki server xatosi"
  */
 
-users.put("/updateById/:id", updateUser);
+users.put("/updateById/:id", validate(updateUserValidationSchema), updateUser);
 
 /**
  * @swagger
@@ -246,8 +272,6 @@ users.put("/updateById/:id", updateUser);
  *     responses:
  *       '200':
  *         description: "Foydalanuvchi o'chirildi"
- *       '400':
- *         description: "Noto'g'ri ID formati"
  *       '404':
  *         description: "Foydalanuvchi topilmadi"
  *       '500':

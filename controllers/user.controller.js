@@ -2,6 +2,7 @@
 const { User } = require("../model/userSchema");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const { normalizeBirthDate, BIRTH_DATE_MESSAGE } = require("../utils/date");
 
 const postRegister = async (req, res) => {
   try {
@@ -14,6 +15,10 @@ const postRegister = async (req, res) => {
       birth_date,
       is_active 
     } = req.body;
+
+    if (birth_date !== undefined && birth_date !== null && birth_date !== "" && !normalizeBirthDate(birth_date)) {
+      return res.status(400).json({ success: false, message: BIRTH_DATE_MESSAGE });
+    }
 
     const existingUser = await User.findOne({ email });
 
@@ -31,7 +36,7 @@ const postRegister = async (req, res) => {
       email,
       phone_number,
       password_hash: hashedPassword,
-      birth_date,
+      birth_date: normalizeBirthDate(birth_date),
       is_active,
     });
     await newUser.save();
@@ -125,12 +130,16 @@ const updateUser = async (req, res) => {
       is_active
     } = req.body;
 
+    if (birth_date !== undefined && birth_date !== null && birth_date !== "" && !normalizeBirthDate(birth_date)) {
+      return res.status(400).json({ success: false, message: BIRTH_DATE_MESSAGE });
+    }
+
     const updateData = {
       first_name,
       last_name,
       email,
       phone_number,
-      birth_date,
+      birth_date: normalizeBirthDate(birth_date),
       is_active,
     };
 

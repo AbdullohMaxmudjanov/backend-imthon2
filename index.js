@@ -4,9 +4,9 @@ const cors = require("cors");
 const swaggerJsdoc = require("swagger-jsdoc");
 const swaggerUI = require("swagger-ui-express");
 const dns = require("dns");
+const { normalizeBirthDate } = require("./utils/date");
 require("dotenv").config();
 
-// Helps on some Windows/DNS setups where SRV lookups fail or resolve slowly.
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
@@ -66,7 +66,6 @@ async function connectToDB() {
     });
     console.log("MongoDB is connected!");
 
-    // Clean up stale indexes from older schema versions (e.g. username_1).
     try {
       const usersCollection = mongoose.connection.db.collection("users");
       const indexes = await usersCollection.indexes();
@@ -75,8 +74,23 @@ async function connectToDB() {
         await usersCollection.dropIndex("username_1");
         console.log("Dropped stale users.username_1 index");
       }
+
+      let migrated = 0;
+      const usersWithBirthDate = usersCollection.find({ birth_date: { $exists: true } });
+      for await (const user of usersWithBirthDate) {
+        const normalized = normalizeBirthDate(user.birth_date);
+        if (!normalized || normalized === user.birth_date) continue;
+        await usersCollection.updateOne(
+          { _id: user._id },
+          { $set: { birth_date: normalized } }
+        );
+        migrated += 1;
+      }
+      if (migrated) {
+        console.log(`Converted ${migrated} birth_date value(s) to DD-MM-YYYY strings`);
+      }
     } catch (indexError) {
-      console.error("Index cleanup warning:", indexError.message);
+      console.error("Index/migration warning:", indexError.message);
     }
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);

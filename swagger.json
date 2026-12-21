@@ -279,8 +279,9 @@
                   },
                   "birth_date": {
                     "type": "string",
-                    "format": "date",
-                    "description": "Tug'ilgan sana (stirnig)"
+                    "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$",
+                    "example": "19-08-2011",
+                    "description": "Tug'ilgan sana (string, DD-MM-YYYY)"
                   },
                   "is_active": {
                     "type": "boolean",
@@ -478,8 +479,9 @@
                   },
                   "birth_date": {
                     "type": "string",
-                    "format": "date",
-                    "description": "Tug'ilgan sana (YYYY-MM-DD)"
+                    "pattern": "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$",
+                    "example": "19-08-2011",
+                    "description": "Tug'ilgan sana (string, DD-MM-YYYY)"
                   },
                   "is_active": {
                     "type": "boolean",
