@@ -1,0 +1,3906 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Internet-do'kon API",
+    "version": "1.0.0",
+    "description": "Internet-do'kon backend: 15 ta modul (Express + MongoDB + Swagger)"
+  },
+  "paths": {
+    "/warehouses/create": {
+      "post": {
+        "summary": "Yangi tavar qo'shish",
+        "tags": [
+          "Warehouses"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "city"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "tavar nomi"
+                  },
+                  "city": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Shahar"
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "description": "Manzil"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "description": "Telefon (+998XXXXXXXXX)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "tavar  qo'shildi"
+          },
+          "404": {
+            "description": "Tavar topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/warehouses/getAll": {
+      "get": {
+        "summary": "Barcha tavarlarni olish",
+        "tags": [
+          "Warehouses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "404": {
+            "description": "Ro'yxat topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/warehouses/getById/{id}": {
+      "get": {
+        "summary": "tavar ID bo'yicha olish",
+        "tags": [
+          "Warehouses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "tavar ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "tavar topildi"
+          },
+          "404": {
+            "description": "tavar topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/warehouses/search/{name}": {
+      "get": {
+        "summary": "Tavar qidirish",
+        "tags": [
+          "Warehouses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Qidiruv so'zi (name)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Natijalar qaytarildi"
+          },
+          "404": {
+            "description": "Hech narsa topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/warehouses/updateById/{id}": {
+      "put": {
+        "summary": "tavar yangilash",
+        "tags": [
+          "Warehouses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Tavar ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "tavar nomi"
+                  },
+                  "city": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Shahar"
+                  },
+                  "address": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "description": "Manzil"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "description": "Telefon (+998XXXXXXXXX)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "tavar yangilandi"
+          },
+          "404": {
+            "description": "tavar topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/warehouses/deleteById/{id}": {
+      "delete": {
+        "summary": "Tavar o'chirish",
+        "tags": [
+          "Warehouses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Tavar ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "tavar o'chirildi"
+          },
+          "404": {
+            "description": "tavar topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/register": {
+      "post": {
+        "summary": "Yangi foydalanuvchini ro'yxatdan o'tkazish",
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "first_name",
+                  "last_name",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "description": "Ismi"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "description": "Familiyasi"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 120,
+                    "description": "Elektron pochta (yagona)"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "description": "Telefon raqami (+998XXXXXXXXX)"
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "description": "Parol (kamida 8 ta belgi, harf va raqam)"
+                  },
+                  "birth_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Tug'ilgan sana (stirnig)"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "description": "Akkaunt faolmi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Foydalanuvchi ro'yxatdan o'tdi"
+          },
+          "404": {
+            "description": "BUnday foydalanuvchi mavjudmas"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/login": {
+      "post": {
+        "summary": "Tizimga kirish (JWT token olish)",
+        "tags": [
+          "Users"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Elektron pochta"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Parol"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token qaytarildi"
+          },
+          "401": {
+            "description": "Email yoki parol noto'g'ri"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/getAll": {
+      "get": {
+        "summary": "Barcha foydalanuvchilarni olish",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/getById/{id}": {
+      "get": {
+        "summary": "Foydalanuvchini ID bo'yicha olish",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Foydalanuvchi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Foydalanuvchi topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Foydalanuvchi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/search/{name}": {
+      "get": {
+        "summary": "Foydalanuvchilarni qidirish",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Qidiruv natijalari"
+          },
+          "404": {
+            "description": "Bunday foydalanuvchi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/updateById/{id}": {
+      "put": {
+        "summary": "Foydalanuvchini yangilash (kamida bitta maydon)",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Foydalanuvchi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "description": "Ismi"
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "description": "Familiyasi"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 120,
+                    "description": "Elektron pochta (yagona)"
+                  },
+                  "phone_number": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "description": "Telefon raqami (+998XXXXXXXXX)"
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "description": "Parol (kamida 8 ta belgi, harf va raqam)"
+                  },
+                  "birth_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Tug'ilgan sana (YYYY-MM-DD)"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "description": "Akkaunt faolmi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Foydalanuvchi yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "404": {
+            "description": "Foydalanuvchi topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/users/deleteById/{id}": {
+      "delete": {
+        "summary": "Foydalanuvchini o'chirish",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Foydalanuvchi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Foydalanuvchi o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Foydalanuvchi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/tags/create": {
+      "post": {
+        "summary": "Yangi teg qo'shish",
+        "tags": [
+          "Tags"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "description": "Teg nomi (yagona)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Teg qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/tags/getAll": {
+      "get": {
+        "summary": "Barcha teglarni olish",
+        "tags": [
+          "Tags"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/tags/getById/{id}": {
+      "get": {
+        "summary": "Tegni ID bo'yicha olish",
+        "tags": [
+          "Tags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Teg ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Teg topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Teg topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/tags/search/{name}": {
+      "get": {
+        "summary": "Teg qidirish",
+        "tags": [
+          "Tags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Qidiruv so'zi (name)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Natijalar qaytarildi"
+          },
+          "404": {
+            "description": "Hech narsa topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/tags/updateById/{id}": {
+      "put": {
+        "summary": "Tegni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Tags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Teg ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 50,
+                    "description": "Teg nomi (yagona)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Teg yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "404": {
+            "description": "Teg topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/tags/deleteById/{id}": {
+      "delete": {
+        "summary": "Tegni o'chirish",
+        "tags": [
+          "Tags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Teg ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Teg o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Teg topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/create": {
+      "post": {
+        "summary": "Yangi sharh qo'shish",
+        "tags": [
+          "Reviews"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "product_id",
+                  "rating"
+                ],
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "description": "Baho (1 dan 5 gacha)"
+                  },
+                  "comment": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Izoh"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Sharh qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/getAll": {
+      "get": {
+        "summary": "Barcha sharhlarni olish",
+        "tags": [
+          "Reviews"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/getById/{id}": {
+      "get": {
+        "summary": "Sharhni ID bo'yicha olish",
+        "tags": [
+          "Reviews"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Sharh ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sharh topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Sharh topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/getByProduct/{productId}": {
+      "get": {
+        "summary": "Mahsulot sharhlarini olish",
+        "tags": [
+          "Reviews"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "description": "productId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/getByUser/{userId}": {
+      "get": {
+        "summary": "Foydalanuvchi sharhlarini olish",
+        "tags": [
+          "Reviews"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "description": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/updateById/{id}": {
+      "put": {
+        "summary": "Sharhni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Reviews"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Sharh ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "description": "Baho (1 dan 5 gacha)"
+                  },
+                  "comment": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "Izoh"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sharh yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Sharh topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/reviews/deleteById/{id}": {
+      "delete": {
+        "summary": "Sharhni o'chirish",
+        "tags": [
+          "Reviews"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Sharh ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sharh o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Sharh topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/create": {
+      "post": {
+        "summary": "Yangi mahsulot tegi qo'shish",
+        "tags": [
+          "ProductTags"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "product_id",
+                  "tag_id"
+                ],
+                "properties": {
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "tag_id": {
+                    "type": "string",
+                    "description": "Teg ID si"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Mahsulot tegi qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/getAll": {
+      "get": {
+        "summary": "Barcha mahsulot teglarini olish",
+        "tags": [
+          "ProductTags"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/getById/{id}": {
+      "get": {
+        "summary": "Mahsulot tegini ID bo'yicha olish",
+        "tags": [
+          "ProductTags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Mahsulot tegi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mahsulot tegi topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Mahsulot tegi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/getByProduct/{productId}": {
+      "get": {
+        "summary": "Mahsulot teglarini olish",
+        "tags": [
+          "ProductTags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "description": "productId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/getByTag/{tagId}": {
+      "get": {
+        "summary": "Teg bo'yicha mahsulotlarni olish",
+        "tags": [
+          "ProductTags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tagId",
+            "description": "tagId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/updateById/{id}": {
+      "put": {
+        "summary": "Mahsulot tegini yangilash (kamida bitta maydon)",
+        "tags": [
+          "ProductTags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Mahsulot tegi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "tag_id": {
+                    "type": "string",
+                    "description": "Teg ID si"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Mahsulot tegi yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Mahsulot tegi topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/product-tags/deleteById/{id}": {
+      "delete": {
+        "summary": "Mahsulot tegini o'chirish",
+        "tags": [
+          "ProductTags"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Mahsulot tegi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mahsulot tegi o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Mahsulot tegi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/create": {
+      "post": {
+        "summary": "Yangi mahsulot qo'shish",
+        "tags": [
+          "Products"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "category_id",
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "category_id": {
+                    "type": "string",
+                    "description": "Kategoriya ID si"
+                  },
+                  "brand_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Brend ID si"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "description": "Mahsulot nomi"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 5000,
+                    "description": "Tavsif"
+                  },
+                  "price": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Narxi (UZS)"
+                  },
+                  "discount_percent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Chegirma foizi"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "description": "Sotuvdami"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Mahsulot qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/getAll": {
+      "get": {
+        "summary": "Barcha mahsulotlarni olish",
+        "tags": [
+          "Products"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/getById/{id}": {
+      "get": {
+        "summary": "Mahsulotni ID bo'yicha olish",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Mahsulot ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mahsulot topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Mahsulot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/search/{name}": {
+      "get": {
+        "summary": "Mahsulot qidirish",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Qidiruv so'zi (name, description)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Natijalar qaytarildi"
+          },
+          "404": {
+            "description": "Hech narsa topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/getByCategory/{categoryId}": {
+      "get": {
+        "summary": "Kategoriya bo'yicha mahsulotlarni olish",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "categoryId",
+            "description": "categoryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/getByBrand/{brandId}": {
+      "get": {
+        "summary": "Brend bo'yicha mahsulotlarni olish",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "brandId",
+            "description": "brandId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/updateById/{id}": {
+      "put": {
+        "summary": "Mahsulotni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Mahsulot ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category_id": {
+                    "type": "string",
+                    "description": "Kategoriya ID si"
+                  },
+                  "brand_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Brend ID si"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "description": "Mahsulot nomi"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 5000,
+                    "description": "Tavsif"
+                  },
+                  "price": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Narxi (UZS)"
+                  },
+                  "discount_percent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "description": "Chegirma foizi"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "description": "Sotuvdami"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Mahsulot yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Mahsulot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/products/deleteById/{id}": {
+      "delete": {
+        "summary": "Mahsulotni o'chirish",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Mahsulot ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mahsulot o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Mahsulot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/payments/create": {
+      "post": {
+        "summary": "Yangi to'lov qo'shish",
+        "tags": [
+          "Payments"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "amount",
+                  "method"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Buyurtma ID si (bitta buyurtmaga bitta to'lov)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "To'lov summasi"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "cash",
+                      "click",
+                      "payme",
+                      "uzum"
+                    ],
+                    "maxLength": 20,
+                    "description": "To'lov usuli"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "paid",
+                      "failed",
+                      "refunded"
+                    ],
+                    "maxLength": 20,
+                    "description": "To'lov holati"
+                  },
+                  "transaction_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "Tranzaksiya kodi"
+                  },
+                  "paid_at": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true,
+                    "description": "To'langan vaqt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "To'lov qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/payments/getAll": {
+      "get": {
+        "summary": "Barcha to'lovlarni olish",
+        "tags": [
+          "Payments"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/payments/getById/{id}": {
+      "get": {
+        "summary": "To'lovni ID bo'yicha olish",
+        "tags": [
+          "Payments"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "To'lov ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "To'lov topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "To'lov topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/payments/updateById/{id}": {
+      "put": {
+        "summary": "To'lovni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Payments"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "To'lov ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Buyurtma ID si (bitta buyurtmaga bitta to'lov)"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "To'lov summasi"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "cash",
+                      "click",
+                      "payme",
+                      "uzum"
+                    ],
+                    "maxLength": 20,
+                    "description": "To'lov usuli"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "paid",
+                      "failed",
+                      "refunded"
+                    ],
+                    "maxLength": 20,
+                    "description": "To'lov holati"
+                  },
+                  "transaction_code": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "Tranzaksiya kodi"
+                  },
+                  "paid_at": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true,
+                    "description": "To'langan vaqt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "To'lov yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "To'lov topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/payments/deleteById/{id}": {
+      "delete": {
+        "summary": "To'lovni o'chirish",
+        "tags": [
+          "Payments"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "To'lov ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "To'lov o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "To'lov topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/orders/create": {
+      "post": {
+        "summary": "Yangi buyurtma qo'shish",
+        "tags": [
+          "Orders"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "address_id",
+                  "total_amount"
+                ],
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "address_id": {
+                    "type": "string",
+                    "description": "Yetkazib berish manzili ID si"
+                  },
+                  "coupon_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Kupon ID si"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "paid",
+                      "shipped",
+                      "delivered",
+                      "cancelled"
+                    ],
+                    "maxLength": 20,
+                    "description": "Buyurtma holati"
+                  },
+                  "total_amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Umumiy summa"
+                  },
+                  "delivered_at": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true,
+                    "description": "Yetkazilgan vaqt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Buyurtma qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/orders/getAll": {
+      "get": {
+        "summary": "Barcha buyurtmalarni olish",
+        "tags": [
+          "Orders"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/orders/getById/{id}": {
+      "get": {
+        "summary": "Buyurtmani ID bo'yicha olish",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Buyurtma ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buyurtma topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Buyurtma topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/orders/getByUser/{userId}": {
+      "get": {
+        "summary": "Foydalanuvchining buyurtmalarini olish",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "description": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/orders/updateById/{id}": {
+      "put": {
+        "summary": "Buyurtmani yangilash (kamida bitta maydon)",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Buyurtma ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "address_id": {
+                    "type": "string",
+                    "description": "Yetkazib berish manzili ID si"
+                  },
+                  "coupon_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Kupon ID si"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "paid",
+                      "shipped",
+                      "delivered",
+                      "cancelled"
+                    ],
+                    "maxLength": 20,
+                    "description": "Buyurtma holati"
+                  },
+                  "total_amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Umumiy summa"
+                  },
+                  "delivered_at": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true,
+                    "description": "Yetkazilgan vaqt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Buyurtma yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Buyurtma topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/orders/deleteById/{id}": {
+      "delete": {
+        "summary": "Buyurtmani o'chirish",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Buyurtma ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buyurtma o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Buyurtma topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/create": {
+      "post": {
+        "summary": "Yangi buyurtma elementi qo'shish",
+        "tags": [
+          "OrderItems"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "order_id",
+                  "product_id",
+                  "quantity",
+                  "unit_price"
+                ],
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Buyurtma ID si"
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Soni"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Bitta mahsulot narxi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Buyurtma elementi qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/getAll": {
+      "get": {
+        "summary": "Barcha buyurtma elementlarini olish",
+        "tags": [
+          "OrderItems"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/getById/{id}": {
+      "get": {
+        "summary": "Buyurtma elementini ID bo'yicha olish",
+        "tags": [
+          "OrderItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Buyurtma elementi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buyurtma elementi topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Buyurtma elementi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/getByOrder/{orderId}": {
+      "get": {
+        "summary": "Buyurtma bo'yicha elementlarni olish",
+        "tags": [
+          "OrderItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderId",
+            "description": "orderId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/getByProduct/{productId}": {
+      "get": {
+        "summary": "Mahsulot bo'yicha elementlarni olish",
+        "tags": [
+          "OrderItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "description": "productId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/updateById/{id}": {
+      "put": {
+        "summary": "Buyurtma elementini yangilash (kamida bitta maydon)",
+        "tags": [
+          "OrderItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Buyurtma elementi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "Buyurtma ID si"
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Soni"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Bitta mahsulot narxi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Buyurtma elementi yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Buyurtma elementi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/order-items/deleteById/{id}": {
+      "delete": {
+        "summary": "Buyurtma elementini o'chirish",
+        "tags": [
+          "OrderItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Buyurtma elementi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Buyurtma elementi o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Buyurtma elementi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/create": {
+      "post": {
+        "summary": "Yangi zaxira qo'shish",
+        "tags": [
+          "Inventory"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "product_id",
+                  "warehouse_id"
+                ],
+                "properties": {
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "warehouse_id": {
+                    "type": "string",
+                    "description": "Ombor ID si"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Ombordagi soni"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Zaxira qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/getAll": {
+      "get": {
+        "summary": "Barcha zaxiralarni olish",
+        "tags": [
+          "Inventory"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/getById/{id}": {
+      "get": {
+        "summary": "Zaxirani ID bo'yicha olish",
+        "tags": [
+          "Inventory"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Zaxira ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Zaxira topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Zaxira topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/getByProduct/{productId}": {
+      "get": {
+        "summary": "Mahsulot zaxirasini omborlar bo'yicha olish",
+        "tags": [
+          "Inventory"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "description": "productId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/getByWarehouse/{warehouseId}": {
+      "get": {
+        "summary": "Ombordagi zaxiralarni olish",
+        "tags": [
+          "Inventory"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "warehouseId",
+            "description": "warehouseId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/updateById/{id}": {
+      "put": {
+        "summary": "Zaxirani yangilash (kamida bitta maydon)",
+        "tags": [
+          "Inventory"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Zaxira ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "warehouse_id": {
+                    "type": "string",
+                    "description": "Ombor ID si"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Ombordagi soni"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Zaxira yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Zaxira topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/inventory/deleteById/{id}": {
+      "delete": {
+        "summary": "Zaxirani o'chirish",
+        "tags": [
+          "Inventory"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Zaxira ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Zaxira o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Zaxira topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/coupons/create": {
+      "post": {
+        "summary": "Yangi kupon qo'shish",
+        "tags": [
+          "Coupons"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "discount_percent",
+                  "valid_from",
+                  "valid_to"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "description": "Kupon kodi (yagona)"
+                  },
+                  "discount_percent": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Chegirma foizi"
+                  },
+                  "valid_from": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Boshlanish sanasi (YYYY-MM-DD)"
+                  },
+                  "valid_to": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Tugash sanasi (YYYY-MM-DD)"
+                  },
+                  "usage_limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "nullable": true,
+                    "description": "Ishlatish limiti (cheksiz bo'lsa null)"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "description": "Faolmi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Kupon qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/coupons/getAll": {
+      "get": {
+        "summary": "Barcha kuponlarni olish",
+        "tags": [
+          "Coupons"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/coupons/getById/{id}": {
+      "get": {
+        "summary": "Kuponni ID bo'yicha olish",
+        "tags": [
+          "Coupons"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Kupon ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kupon topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Kupon topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/coupons/search/{name}": {
+      "get": {
+        "summary": "Kupon qidirish",
+        "tags": [
+          "Coupons"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Qidiruv so'zi (code)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Natijalar qaytarildi"
+          },
+          "404": {
+            "description": "Hech narsa topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/coupons/updateById/{id}": {
+      "put": {
+        "summary": "Kuponni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Coupons"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Kupon ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "description": "Kupon kodi (yagona)"
+                  },
+                  "discount_percent": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Chegirma foizi"
+                  },
+                  "valid_from": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Boshlanish sanasi (YYYY-MM-DD)"
+                  },
+                  "valid_to": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Tugash sanasi (YYYY-MM-DD)"
+                  },
+                  "usage_limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "nullable": true,
+                    "description": "Ishlatish limiti (cheksiz bo'lsa null)"
+                  },
+                  "is_active": {
+                    "type": "boolean",
+                    "description": "Faolmi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kupon yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "404": {
+            "description": "Kupon topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/coupons/deleteById/{id}": {
+      "delete": {
+        "summary": "Kuponni o'chirish",
+        "tags": [
+          "Coupons"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Kupon ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kupon o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Kupon topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/categories/create": {
+      "post": {
+        "summary": "Yangi kategoriya qo'shish",
+        "tags": [
+          "Categories"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "slug"
+                ],
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Ota kategoriya ID si (bo'lmasa null)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Kategoriya nomi"
+                  },
+                  "slug": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Yagona slug"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Kategoriya qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/categories/getAll": {
+      "get": {
+        "summary": "Barcha kategoriyalarni olish",
+        "tags": [
+          "Categories"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/categories/getById/{id}": {
+      "get": {
+        "summary": "Kategoriyani ID bo'yicha olish",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Kategoriya ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kategoriya topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Kategoriya topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/categories/search/{name}": {
+      "get": {
+        "summary": "Kategoriya qidirish",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Qidiruv so'zi (name, slug)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Natijalar qaytarildi"
+          },
+          "404": {
+            "description": "Hech narsa topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/categories/updateById/{id}": {
+      "put": {
+        "summary": "Kategoriyani yangilash (kamida bitta maydon)",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Kategoriya ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Ota kategoriya ID si (bo'lmasa null)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Kategoriya nomi"
+                  },
+                  "slug": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Yagona slug"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kategoriya yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Kategoriya topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/categories/deleteById/{id}": {
+      "delete": {
+        "summary": "Kategoriyani o'chirish",
+        "tags": [
+          "Categories"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Kategoriya ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Kategoriya o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Kategoriya topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/create": {
+      "post": {
+        "summary": "Yangi savat elementi qo'shish",
+        "tags": [
+          "CartItems"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "product_id"
+                ],
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Soni"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Savat elementi qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/getAll": {
+      "get": {
+        "summary": "Barcha savat elementlarini olish",
+        "tags": [
+          "CartItems"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/getById/{id}": {
+      "get": {
+        "summary": "Savat elementini ID bo'yicha olish",
+        "tags": [
+          "CartItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Savat elementi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Savat elementi topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Savat elementi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/getByUser/{userId}": {
+      "get": {
+        "summary": "Foydalanuvchi savatini olish",
+        "tags": [
+          "CartItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "description": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/clearByUser/{userId}": {
+      "delete": {
+        "summary": "Foydalanuvchi savatini tozalash",
+        "tags": [
+          "CartItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "description": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/updateById/{id}": {
+      "put": {
+        "summary": "Savat elementini yangilash (kamida bitta maydon)",
+        "tags": [
+          "CartItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Savat elementi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "product_id": {
+                    "type": "string",
+                    "description": "Mahsulot ID si"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Soni"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Savat elementi yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Savat elementi topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/cart-items/deleteById/{id}": {
+      "delete": {
+        "summary": "Savat elementini o'chirish",
+        "tags": [
+          "CartItems"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Savat elementi ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Savat elementi o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Savat elementi topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/brands/create": {
+      "post": {
+        "summary": "Yangi brend qo'shish",
+        "tags": [
+          "Brands"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Brend nomi (yagona)"
+                  },
+                  "country": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Davlat"
+                  },
+                  "website": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "Veb-sayt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Brend qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/brands/getAll": {
+      "get": {
+        "summary": "Barcha brendlarni olish",
+        "tags": [
+          "Brands"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/brands/getById/{id}": {
+      "get": {
+        "summary": "Brendni ID bo'yicha olish",
+        "tags": [
+          "Brands"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Brend ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Brend topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Brend topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/brands/search/{name}": {
+      "get": {
+        "summary": "Brend qidirish",
+        "tags": [
+          "Brands"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "description": "Qidiruv so'zi (name, country)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Natijalar qaytarildi"
+          },
+          "404": {
+            "description": "Hech narsa topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/brands/updateById/{id}": {
+      "put": {
+        "summary": "Brendni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Brands"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Brend ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "description": "Brend nomi (yagona)"
+                  },
+                  "country": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Davlat"
+                  },
+                  "website": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "Veb-sayt"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Brend yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi"
+          },
+          "404": {
+            "description": "Brend topilmadi"
+          },
+          "409": {
+            "description": "Takrorlanuvchi qiymat"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/brands/deleteById/{id}": {
+      "delete": {
+        "summary": "Brendni o'chirish",
+        "tags": [
+          "Brands"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Brend ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Brend o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Brend topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/addresses/create": {
+      "post": {
+        "summary": "Yangi manzil qo'shish",
+        "tags": [
+          "Addresses"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "city",
+                  "street"
+                ],
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "city": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Shahar"
+                  },
+                  "district": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Tuman"
+                  },
+                  "street": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "Ko'cha"
+                  },
+                  "house_number": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "description": "Uy raqami"
+                  },
+                  "postal_code": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "description": "Pochta indeksi"
+                  },
+                  "is_default": {
+                    "type": "boolean",
+                    "description": "Asosiy manzilmi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Manzil qo'shildi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/addresses/getAll": {
+      "get": {
+        "summary": "Barcha manzillarni olish",
+        "tags": [
+          "Addresses"
+        ],
+        "responses": {
+          "200": {
+            "description": "Ro'yxat qaytarildi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/addresses/getById/{id}": {
+      "get": {
+        "summary": "Manzilni ID bo'yicha olish",
+        "tags": [
+          "Addresses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Manzil ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Manzil topildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Manzil topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/addresses/getByUser/{userId}": {
+      "get": {
+        "summary": "Foydalanuvchining manzillarini olish",
+        "tags": [
+          "Addresses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "description": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muvaffaqiyatli bajarildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/addresses/updateById/{id}": {
+      "put": {
+        "summary": "Manzilni yangilash (kamida bitta maydon)",
+        "tags": [
+          "Addresses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Manzil ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "Foydalanuvchi ID si"
+                  },
+                  "city": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Shahar"
+                  },
+                  "district": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Tuman"
+                  },
+                  "street": {
+                    "type": "string",
+                    "maxLength": 120,
+                    "description": "Ko'cha"
+                  },
+                  "house_number": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "description": "Uy raqami"
+                  },
+                  "postal_code": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "description": "Pochta indeksi"
+                  },
+                  "is_default": {
+                    "type": "boolean",
+                    "description": "Asosiy manzilmi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Manzil yangilandi"
+          },
+          "400": {
+            "description": "Validatsiya xatosi yoki bog'langan ma'lumot topilmadi"
+          },
+          "404": {
+            "description": "Manzil topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    },
+    "/addresses/deleteById/{id}": {
+      "delete": {
+        "summary": "Manzilni o'chirish",
+        "tags": [
+          "Addresses"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "description": "Manzil ID si",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Manzil o'chirildi"
+          },
+          "400": {
+            "description": "Noto'g'ri ID formati"
+          },
+          "404": {
+            "description": "Manzil topilmadi"
+          },
+          "500": {
+            "description": "Ichki server xatosi"
+          }
+        }
+      }
+    }
+  },
+  "components": {},
+  "tags": [
+    {
+      "name": "Warehouses",
+      "description": "Tavar uchun API endpointlari"
+    },
+    {
+      "name": "Users",
+      "description": "Foydalanuvchilar uchun API endpointlari"
+    },
+    {
+      "name": "Tags",
+      "description": "Teglar uchun API endpointlari"
+    },
+    {
+      "name": "Reviews",
+      "description": "Sharhlar uchun API endpointlari"
+    },
+    {
+      "name": "ProductTags",
+      "description": "Mahsulot teglari uchun API endpointlari"
+    },
+    {
+      "name": "Products",
+      "description": "Mahsulotlar uchun API endpointlari"
+    },
+    {
+      "name": "Payments",
+      "description": "To'lovlar uchun API endpointlari"
+    },
+    {
+      "name": "Orders",
+      "description": "Buyurtmalar uchun API endpointlari"
+    },
+    {
+      "name": "OrderItems",
+      "description": "Buyurtma elementlari uchun API endpointlari"
+    },
+    {
+      "name": "Inventory",
+      "description": "Zaxiralar uchun API endpointlari"
+    },
+    {
+      "name": "Coupons",
+      "description": "Kuponlar uchun API endpointlari"
+    },
+    {
+      "name": "Categories",
+      "description": "Kategoriyalar uchun API endpointlari"
+    },
+    {
+      "name": "CartItems",
+      "description": "Savat elementlari uchun API endpointlari"
+    },
+    {
+      "name": "Brands",
+      "description": "Brendlar uchun API endpointlari"
+    },
+    {
+      "name": "Addresses",
+      "description": "Manzillar uchun API endpointlari"
+    }
+  ]
+}

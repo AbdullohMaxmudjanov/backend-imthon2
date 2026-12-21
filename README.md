@@ -12,10 +12,44 @@ npm run dev
 
 Swagger: http://localhost:3000/api-docs
 
+## Netlify’ga joylash
+
+Loyiha Netlify Functions (`serverless-http`) orqali ishlaydi: barcha so‘rovlar
+`/.netlify/functions/api` ga yuboriladi, `/api-docs` ham shu yerda ishga tushadi.
+
+1. Netlify’da **Add new site → Import an existing project** va GitHub’dagi
+   `backend-imthon2` repo’sini tanlang. `netlify.toml` sozlamalari o‘zidan o‘qiladi.
+2. **Site configuration → Environment variables** orqali qo‘shing:
+   - `MONGO_URL` — MongoDB Atlas ulanish satri
+   - `JWT_SECRET` — uzun tasodifiy kalit
+   - `CORS_ORIGINS` — (ixtiyoriy) frontend domenlari, vergil bilan ajratiladi;
+     `*` barcha domenlarga ruxsat beradi
+3. MongoDB Atlas → **Network Access** da IP whitelist’ga `0.0.0.0/0` qo‘shing
+   (Netlify function’lari AWS IP’laridan chiqadi).
+4. Deploy tugallangach sayt manzili `/api-docs` ni oching.
+
+Eslatma: Netlify’ning bepul rejasida function vaqti cheklangan (~10 s).
+MongoDB ulanishini function ishlatgan holda qayta ishlatamiz (cold start’dan keyin tez).
+Agar uzoq so‘rovlar uchun 503 chiqsa, rejani yangilang yoki doimiy server
+(Render/Railway) ga o‘ting.
+
+Swagger hujjatlarini yangilash uchun (route izohlari o‘zgarganda):
+
+```bash
+npm run swagger
+```
+
 ## Papka tuzilmasi
 
 ```
-index.js
+index.js                    (mahalliy ishga tushirish)
+app.js                      (Express app, serverless va mahalliy uchun umumiy)
+db.js                       (MongoDB ulanishini qayta ishlatish)
+netlify/functions/api.js    (Netlify function)
+netlify.toml
+public/index.html
+swagger.json                (oldindan yaratilgan API hujjati)
+scripts/generate-swagger.js
 model/        *Schema.js        (Mongoose sxemalari)
 validation/   *Validation.js    (Joi)
 controllers/  *.controller.js
