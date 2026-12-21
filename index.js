@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const swaggerJsdoc = require("swagger-jsdoc");
@@ -87,7 +87,7 @@ app.use((req, res, next) => {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({
       success: false,
-      message: "Ma'lumotlar bazasi bilan aloqa yo'q. Iltimos, keyinroq urinib ko'ring.",
+      message: "Ma'lumotlar bazasi bilan aloqa yo'q. Qayta ulanish kutilmoqda, keyinroq urinib ko'ring.",
     });
   }
   next();
@@ -95,57 +95,94 @@ app.use((req, res, next) => {
 
 mongoose.set("bufferCommands", false);
 
+let reconnectTimer = null;
+let isConnecting = false;
+let isShuttingDown = false;
+let startupMigrationDone = false;
+let connectionAttempt = 0;
+
+function scheduleReconnect(delayMs = 5000) {
+  if (isShuttingDown || reconnectTimer || isConnecting || mongoose.connection.readyState === 1) {
+    return;
+  }
+  reconnectTimer = setTimeout(() => {
+    reconnectTimer = null;
+    connectToDB();
+  }, delayMs);
+}
+
+async function runStartupMigrations() {
+  if (startupMigrationDone) return;
+  try {
+    const usersCollection = mongoose.connection.db.collection("users");
+    const indexes = await usersCollection.indexes();
+    const staleUsernameIndex = indexes.find((idx) => idx.name === "username_1");
+    if (staleUsernameIndex) {
+      await usersCollection.dropIndex("username_1");
+      console.log("Dropped stale users.username_1 index");
+    }
+
+    let migrated = 0;
+    const usersWithBirthDate = usersCollection.find({ birth_date: { $exists: true } });
+    for await (const user of usersWithBirthDate) {
+      const normalized = normalizeBirthDate(user.birth_date);
+      if (!normalized || normalized === user.birth_date) continue;
+      await usersCollection.updateOne(
+        { _id: user._id },
+        { $set: { birth_date: normalized } }
+      );
+      migrated += 1;
+    }
+    if (migrated) {
+      console.log(`Converted ${migrated} birth_date value(s) to DD-MM-YYYY strings`);
+    }
+    startupMigrationDone = true;
+  } catch (indexError) {
+    console.error("Index/migration warning:", indexError.message);
+  }
+}
+
 async function connectToDB() {
+  if (isShuttingDown || isConnecting || mongoose.connection.readyState === 1) {
+    return;
+  }
+
   const mongoUrl = process.env.MONGO_URL;
   if (!mongoUrl) {
     console.error("MongoDB connection failed: MONGO_URL is not set in .env");
     return;
   }
 
+  isConnecting = true;
+  connectionAttempt += 1;
   try {
     await mongoose.connect(mongoUrl, {
       serverSelectionTimeoutMS: 10000,
       connectTimeoutMS: 10000,
       family: 4,
     });
+    connectionAttempt = 0;
     console.log("MongoDB is connected!");
-
-    try {
-      const usersCollection = mongoose.connection.db.collection("users");
-      const indexes = await usersCollection.indexes();
-      const staleUsernameIndex = indexes.find((idx) => idx.name === "username_1");
-      if (staleUsernameIndex) {
-        await usersCollection.dropIndex("username_1");
-        console.log("Dropped stale users.username_1 index");
-      }
-
-      let migrated = 0;
-      const usersWithBirthDate = usersCollection.find({ birth_date: { $exists: true } });
-      for await (const user of usersWithBirthDate) {
-        const normalized = normalizeBirthDate(user.birth_date);
-        if (!normalized || normalized === user.birth_date) continue;
-        await usersCollection.updateOne(
-          { _id: user._id },
-          { $set: { birth_date: normalized } }
-        );
-        migrated += 1;
-      }
-      if (migrated) {
-        console.log(`Converted ${migrated} birth_date value(s) to DD-MM-YYYY strings`);
-      }
-    } catch (indexError) {
-      console.error("Index/migration warning:", indexError.message);
-    }
+    await runStartupMigrations();
   } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
+    console.error(`MongoDB connection failed (attempt ${connectionAttempt}):`, error.message);
     console.error(
       "Check: 1) internet, 2) MongoDB Atlas IP whitelist, 3) MONGO_URL in .env"
     );
+    if (mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect().catch(() => {});
+    }
+  } finally {
+    isConnecting = false;
+    if (mongoose.connection.readyState !== 1) {
+      scheduleReconnect(5000);
+    }
   }
 }
 
 mongoose.connection.on("disconnected", () => {
   console.error("MongoDB disconnected");
+  scheduleReconnect(5000);
 });
 mongoose.connection.on("error", (err) => {
   console.error("MongoDB error:", err.message);
@@ -211,13 +248,15 @@ app.use((error, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-connectToDB()
-  .catch((error) => {
-    console.error("Startup DB connection error:", error.message);
-  })
-  .finally(() => {
-    app.listen(PORT, () => {
-      console.log(`Server is running at http://localhost:${PORT}`);
-      console.log(`Swagger docs at http://localhost:${PORT}/api-docs`);
-    });
-  });
+app.listen(PORT, () => {
+  console.log(`Server is running at http://localhost:${PORT}`);
+  console.log(`Swagger docs at http://localhost:${PORT}/api-docs`);
+});
+
+connectToDB();
+
+process.on("SIGINT", () => {
+  isShuttingDown = true;
+  if (reconnectTimer) clearTimeout(reconnectTimer);
+  mongoose.disconnect().finally(() => process.exit(0));
+});
