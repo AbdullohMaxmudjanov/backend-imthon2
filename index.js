@@ -82,6 +82,8 @@ async function connectToDB() {
     await mongoose.connect(mongoUrl, {
       serverSelectionTimeoutMS: 10000,
       connectTimeoutMS: 10000,
+      socketTimeoutMS: 45000,
+      maxIdleTimeMS: 30000,
       family: 4,
     });
     connectionAttempt = 0;

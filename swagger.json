@@ -3102,20 +3102,14 @@
               "schema": {
                 "type": "object",
                 "required": [
+                  "parent_id",
                   "name",
                   "slug"
                 ],
-                "example": {
-                  "parent_id": null,
-                  "name": "Telefonlar",
-                  "slug": "telefonlar"
-                },
                 "properties": {
                   "parent_id": {
                     "type": "string",
-                    "nullable": true,
-                    "example": null,
-                    "description": "Ota kategoriya ID si (category/_id; ixtiyoriy, null bo'lishi mumkin)"
+                    "description": "Foydalanuvchi ID si (user/_id, majburiy)"
                   },
                   "name": {
                     "type": "string",
@@ -3256,9 +3250,7 @@
                 "properties": {
                   "parent_id": {
                     "type": "string",
-                    "nullable": true,
-                    "example": null,
-                    "description": "Ota kategoriya ID si (category/_id; ixtiyoriy, null bo'lishi mumkin)"
+                    "description": "Foydalanuvchi ID si (user/_id)"
                   },
                   "name": {
                     "type": "string",

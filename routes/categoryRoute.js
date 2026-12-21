@@ -29,17 +29,11 @@ const {
  *         application/json:
  *           schema:
  *             type: object
- *             required: [name, slug]
- *             example:
- *               parent_id: null
- *               name: Telefonlar
- *               slug: telefonlar
+ *             required: [parent_id, name, slug]
  *             properties:
  *               parent_id:
  *                 type: string
- *                 nullable: true
- *                 example: null
- *                 description: "Ota kategoriya ID si (category/_id; ixtiyoriy, null bo'lishi mumkin)"
+ *                 description: "Foydalanuvchi ID si (user/_id, majburiy)"
  *               name:
  *                 type: string
  *                 maxLength: 80
@@ -150,9 +144,7 @@ categories.get("/search", searchCategory);
  *             properties:
  *               parent_id:
  *                 type: string
- *                 nullable: true
- *                 example: null
- *                 description: "Ota kategoriya ID si (category/_id; ixtiyoriy, null bo'lishi mumkin)"
+ *                 description: "Foydalanuvchi ID si (user/_id)"
  *               name:
  *                 type: string
  *                 maxLength: 80

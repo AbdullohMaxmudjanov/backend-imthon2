@@ -1,27 +1,25 @@
 const Joi = require("joi");
 
-const normalizedParentIdField = Joi.any()
-  .custom((value, helpers) => {
-    if (value === null) return null;
-    if (typeof value === "string") {
-      const trimmed = value.trim();
-      if (trimmed === "") return null;
-      if (/^[0-9a-fA-F]{24}$/.test(trimmed)) return trimmed;
-    }
-    return helpers.error("any.invalid");
-  })
+const parentIdSchema = Joi.string()
+  .trim()
+  .hex()
+  .length(24)
   .messages({
-    "any.invalid": "parent_id 24 belgili hexadecimal ID yoki null bo'lishi kerak",
+    "string.base": "parent_id 24 belgili hexadecimal user ID bo'lishi kerak",
+    "string.hex": "parent_id 24 belgili hexadecimal user ID bo'lishi kerak",
+    "string.length": "parent_id 24 belgili hexadecimal user ID bo'lishi kerak",
+    "string.empty": "parent_id bo'sh bo'lishi mumkin emas",
+    "any.required": "parent_id (user ID) kiritilishi shart",
   });
 
 const categoryValidationSchema = Joi.object({
-  parent_id: normalizedParentIdField.optional().default(null),
+  parent_id: parentIdSchema.required(),
   name: Joi.string().trim().max(80).required(),
   slug: Joi.string().trim().max(80).required(),
 });
 
 const updateCategoryValidationSchema = Joi.object({
-  parent_id: normalizedParentIdField.optional(),
+  parent_id: parentIdSchema.optional(),
   name: Joi.string().trim().max(80).optional(),
   slug: Joi.string().trim().max(80).optional(),
 })
