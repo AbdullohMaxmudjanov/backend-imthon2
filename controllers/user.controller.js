@@ -1,8 +1,7 @@
-﻿const mongoose = require("mongoose");
+const mongoose = require("mongoose");
 const { User } = require("../model/userSchema");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const { normalizeBirthDate, BIRTH_DATE_MESSAGE } = require("../utils/date");
 
 const postRegister = async (req, res) => {
   try {
@@ -15,10 +14,6 @@ const postRegister = async (req, res) => {
       birth_date,
       is_active 
     } = req.body;
-
-    if (birth_date !== undefined && birth_date !== null && birth_date !== "" && !normalizeBirthDate(birth_date)) {
-      return res.status(400).json({ success: false, message: BIRTH_DATE_MESSAGE });
-    }
 
     const existingUser = await User.findOne({ email });
 
@@ -36,7 +31,7 @@ const postRegister = async (req, res) => {
       email,
       phone_number,
       password_hash: hashedPassword,
-      birth_date: normalizeBirthDate(birth_date),
+      birth_date,
       is_active,
     });
     await newUser.save();
@@ -136,16 +131,12 @@ const updateUser = async (req, res) => {
       is_active
     } = req.body;
 
-    if (birth_date !== undefined && birth_date !== null && birth_date !== "" && !normalizeBirthDate(birth_date)) {
-      return res.status(400).json({ success: false, message: BIRTH_DATE_MESSAGE });
-    }
-
     const updateData = {
       first_name,
       last_name,
       email,
       phone_number,
-      birth_date: normalizeBirthDate(birth_date),
+      birth_date,
       is_active,
     };
 
@@ -158,7 +149,7 @@ const updateUser = async (req, res) => {
     });
 
     const updatedUser = await User.findByIdAndUpdate(id, updateData, {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     }).select("-password_hash");
 
@@ -182,10 +173,11 @@ const updateUser = async (req, res) => {
 
 const searchUser = async (req, res) => {
   try {
-    const query = req.query.query || req.params.name;
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
 
-    if (!query || typeof query !== "string") {
-      return res.status(400).json({ message: "Invalid search query." });
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Invalid search query." });
     }
 
     const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -225,9 +217,16 @@ const postLogin = async (req, res) => {
         message: "email  or password invalid",
       });
     }
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      return res.status(500).json({
+        success: false,
+        message: "Server konfiguratsiyasi xatosi: JWT_SECRET belgilanmagan",
+      });
+    }
     const token = jwt.sign(
       { id: user._id, email: user.email },
-      process.env.JWT_SECRET || "secret",
+      jwtSecret,
       { expiresIn: "1d" }
     );
     return res.json({

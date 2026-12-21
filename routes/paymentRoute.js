@@ -7,6 +7,7 @@ const {
   getPaymentById,
   updatePayment,
   deletePayment,
+  searchPayment,
 } = require("../controllers/payment.controller");
 
 /**
@@ -109,6 +110,58 @@ payments.get("/getAll", getPayments);
  */
 
 payments.get("/getById/:id", getPaymentById);
+
+/**
+ * @swagger
+ * /payments/search:
+ *   get:
+ *     summary: "To'lovlarni qidirish (query parametr)"
+ *     tags: [Payments]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Method, status, transaction_code yoki order_id"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+payments.get("/search", searchPayment);
+
+/**
+ * @swagger
+ * /payments/search/{name}:
+ *   get:
+ *     summary: "To'lovlarni qidirish"
+ *     tags: [Payments]
+ *     parameters:
+ *       - in: path
+ *         name: name
+ *         description: "Method, status, transaction_code yoki order_id"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+payments.get("/search/:name", searchPayment);
 
 /**
  * @swagger

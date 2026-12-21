@@ -235,6 +235,50 @@ const getProductTagsByTag = async (req, res) => {
   }
 };
 
+const searchProductTag = async (req, res) => {
+  try {
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });
+    }
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const [matchedProducts, matchedTags] = await Promise.all([
+      Product.find({
+        $or: [
+          { name: { $regex: safeQuery, $options: "i" } },
+          { description: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+      Tag.find({
+        name: { $regex: safeQuery, $options: "i" },
+      }).select("_id"),
+    ]);
+
+    const filters = [
+      { product_id: { $in: matchedProducts.map((item) => item._id) } },
+      { tag_id: { $in: matchedTags.map((item) => item._id) } },
+    ];
+    if (mongoose.isValidObjectId(query)) {
+      filters.push({ product_id: query }, { tag_id: query });
+    }
+
+    const result = await ProductTag.find({ $or: filters })
+      .populate("product_id")
+      .populate("tag_id");
+    if (result.length === 0) {
+      return res.status(404).json({ success: false, message: "Bunday mahsulot tegi topilmadi" });
+    }
+    return res.json({ success: true, result });
+  } catch (error) {
+    console.error("Mahsulot tegi qidirishda xatolik yuz berdi:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Serverda xatolik: Mahsulot tegi qidirishda xatolik yuz berdi",
+    });
+  }
+};
+
 module.exports = {
   createProductTag,
   getProductTags,
@@ -243,4 +287,5 @@ module.exports = {
   deleteProductTag,
   getProductTagsByProduct,
   getProductTagsByTag,
+  searchProductTag,
 };

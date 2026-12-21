@@ -9,6 +9,7 @@ const {
   deleteReview,
   getReviewsByProduct,
   getReviewsByUser,
+  searchReview,
 } = require("../controllers/review.controller");
 
 /**
@@ -98,6 +99,58 @@ reviews.get("/getAll", getReviews);
  */
 
 reviews.get("/getById/:id", getReviewById);
+
+/**
+ * @swagger
+ * /reviews/search:
+ *   get:
+ *     summary: "Sharhlarni qidirish (query parametr)"
+ *     tags: [Reviews]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Izoh matni, foydalanuvchi, mahsulot nomi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+reviews.get("/search", searchReview);
+
+/**
+ * @swagger
+ * /reviews/search/{name}:
+ *   get:
+ *     summary: "Sharhlarni qidirish"
+ *     tags: [Reviews]
+ *     parameters:
+ *       - in: path
+ *         name: name
+ *         description: "Izoh matni, foydalanuvchi, mahsulot nomi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+reviews.get("/search/:name", searchReview);
 
 /**
  * @swagger

@@ -2,10 +2,8 @@ const { Schema, model } = require("mongoose");
 
 const categorySchema = new Schema({
   parent_id: {
-    type: String,
-    trim: true,
-    match: /^[0-9a-fA-F]{24}$/,
-    set: (value) => (value === "" ? null : value),
+    type: Schema.Types.ObjectId,
+    ref: "category",
     default: null,
   },
   name: { type: String, required: true, trim: true, maxlength: 80 },

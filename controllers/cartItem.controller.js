@@ -237,6 +237,54 @@ const deleteCartItemsByUser = async (req, res) => {
   }
 };
 
+const searchCartItem = async (req, res) => {
+  try {
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });
+    }
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const [matchedUsers, matchedProducts] = await Promise.all([
+      User.find({
+        $or: [
+          { first_name: { $regex: safeQuery, $options: "i" } },
+          { last_name: { $regex: safeQuery, $options: "i" } },
+          { email: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+      Product.find({
+        $or: [
+          { name: { $regex: safeQuery, $options: "i" } },
+          { description: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+    ]);
+
+    const filters = [
+      { user_id: { $in: matchedUsers.map((item) => item._id) } },
+      { product_id: { $in: matchedProducts.map((item) => item._id) } },
+    ];
+    if (mongoose.isValidObjectId(query)) {
+      filters.push({ user_id: query }, { product_id: query });
+    }
+
+    const result = await CartItem.find({ $or: filters })
+      .populate("user_id", "-password_hash")
+      .populate("product_id");
+    if (result.length === 0) {
+      return res.status(404).json({ success: false, message: "Bunday savat elementi topilmadi" });
+    }
+    return res.json({ success: true, result });
+  } catch (error) {
+    console.error("Savat elementi qidirishda xatolik yuz berdi:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Serverda xatolik: Savat elementi qidirishda xatolik yuz berdi",
+    });
+  }
+};
+
 module.exports = {
   createCartItem,
   getCartItems,
@@ -245,4 +293,5 @@ module.exports = {
   deleteCartItem,
   getCartItemsByUser,
   deleteCartItemsByUser,
+  searchCartItem,
 };

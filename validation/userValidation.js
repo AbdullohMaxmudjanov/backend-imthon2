@@ -1,14 +1,14 @@
 const Joi = require("joi");
-const { normalizeBirthDate, BIRTH_DATE_MESSAGE } = require("../utils/date");
 
-const birthDateField = Joi.any()
+const birthDateField = Joi.date()
+  .iso()
   .optional()
-  .custom((value, helpers) => {
-    if (value === null || value === "") return value;
-    if (!normalizeBirthDate(value)) return helpers.error("any.invalid");
-    return value;
-  })
-  .messages({ "any.invalid": BIRTH_DATE_MESSAGE });
+  .allow(null)
+  .empty("")
+  .messages({
+    "date.format": "Tug'ilgan sana YYYY-MM-DD formatida bo'lishi kerak (masalan: 2011-08-19)",
+    "date.base": "Tug'ilgan sana to'g'ri sana bo'lishi kerak",
+  });
 
 const userValidationSchema = Joi.object({
   first_name: Joi.string().trim().min(2).max(50).required(),

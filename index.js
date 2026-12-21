@@ -4,58 +4,13 @@ const cors = require("cors");
 const swaggerJsdoc = require("swagger-jsdoc");
 const swaggerUI = require("swagger-ui-express");
 const dns = require("dns");
-const { normalizeBirthDate } = require("./utils/date");
 require("dotenv").config();
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 
-// JSON parser that tolerates one common Swagger typo: an extra quote after a value.
-// Example: {"user_id": "abc""} -> {"user_id": "abc"}
-app.use((req, res, next) => {
-  if (!req.is("application/json")) return next();
-
-  let raw = "";
-  req.setEncoding("utf8");
-  req.on("data", (chunk) => {
-    raw += chunk;
-  });
-  req.on("error", next);
-  req.on("end", () => {
-    if (!raw.trim()) {
-      req.body = {};
-      return next();
-    }
-    if (raw.length > 100 * 1024) {
-      const error = new Error("request entity too large");
-      error.status = 413;
-      return next(error);
-    }
-
-    try {
-      req.body = JSON.parse(raw);
-      return next();
-    } catch (parseError) {
-      const repaired = raw.replace(/("(?:\\.|[^"\\])*")\s*"(?=\s*[,}])/g, "$1");
-      if (repaired !== raw) {
-        try {
-          req.body = JSON.parse(repaired);
-          console.warn(`JSON tuzatildi (qo'shimcha ") ${req.method} ${req.originalUrl}`);
-          return next();
-        } catch (repairedError) {
-          // fall through to the normal 400 response below
-        }
-      }
-
-      const error = new SyntaxError(parseError.message);
-      error.status = 400;
-      error.type = "entity.parse.failed";
-      error.body = raw;
-      return next(error);
-    }
-  });
-});
+app.use(express.json({ limit: "100kb" }));
 app.use(
   cors({
     origin: ["http://localhost:3000", "http://localhost:3001"],
@@ -98,7 +53,6 @@ mongoose.set("bufferCommands", false);
 let reconnectTimer = null;
 let isConnecting = false;
 let isShuttingDown = false;
-let startupMigrationDone = false;
 let connectionAttempt = 0;
 
 function scheduleReconnect(delayMs = 5000) {
@@ -109,37 +63,6 @@ function scheduleReconnect(delayMs = 5000) {
     reconnectTimer = null;
     connectToDB();
   }, delayMs);
-}
-
-async function runStartupMigrations() {
-  if (startupMigrationDone) return;
-  try {
-    const usersCollection = mongoose.connection.db.collection("users");
-    const indexes = await usersCollection.indexes();
-    const staleUsernameIndex = indexes.find((idx) => idx.name === "username_1");
-    if (staleUsernameIndex) {
-      await usersCollection.dropIndex("username_1");
-      console.log("Dropped stale users.username_1 index");
-    }
-
-    let migrated = 0;
-    const usersWithBirthDate = usersCollection.find({ birth_date: { $exists: true } });
-    for await (const user of usersWithBirthDate) {
-      const normalized = normalizeBirthDate(user.birth_date);
-      if (!normalized || normalized === user.birth_date) continue;
-      await usersCollection.updateOne(
-        { _id: user._id },
-        { $set: { birth_date: normalized } }
-      );
-      migrated += 1;
-    }
-    if (migrated) {
-      console.log(`Converted ${migrated} birth_date value(s) to DD-MM-YYYY strings`);
-    }
-    startupMigrationDone = true;
-  } catch (indexError) {
-    console.error("Index/migration warning:", indexError.message);
-  }
 }
 
 async function connectToDB() {
@@ -163,7 +86,6 @@ async function connectToDB() {
     });
     connectionAttempt = 0;
     console.log("MongoDB is connected!");
-    await runStartupMigrations();
   } catch (error) {
     console.error(`MongoDB connection failed (attempt ${connectionAttempt}):`, error.message);
     console.error(

@@ -79,17 +79,20 @@ const validate = (schema) => (req, res, next) => {
  *                 description: "Parol (kamida 8 ta belgi, harf va raqam)"
  *               birth_date:
  *                 type: string
- *                 pattern: "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$"
- *                 example: "19-08-2011"
- *                 description: "Tug'ilgan sana (string, DD-MM-YYYY)"
+ *                 format: date
+ *                 nullable: true
+ *                 example: "2011-08-19"
+ *                 description: "Tug'ilgan sana (Date, YYYY-MM-DD)"
  *               is_active:
  *                 type: boolean
  *                 description: "Akkaunt faolmi"
  *     responses:
  *       '201':
  *         description: "Foydalanuvchi ro'yxatdan o'tdi"
- *       '404':
- *         description: "BUnday foydalanuvchi mavjudmas"
+ *       '400':
+ *         description: "Validatsiya xatosi yoki email allaqachon mavjud"
+ *       '409':
+ *         description: "Takrorlanuvchi qiymat"
  *       '500':
  *         description: "Ichki server xatosi"
  */
@@ -171,6 +174,32 @@ users.get("/getById/:id", getUserById);
 
 /**
  * @swagger
+ * /users/search:
+ *   get:
+ *     summary: "Foydalanuvchilarni qidirish (query parametr)"
+ *     tags: [Users]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Qidiruv so'zi (first_name, last_name, email)"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Qidiruv natijalari"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Bunday foydalanuvchi topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+users.get("/search", searchUser);
+
+/**
+ * @swagger
  * /users/search/{name}:
  *   get:
  *     summary: "Foydalanuvchilarni qidirish"
@@ -235,9 +264,10 @@ users.get("/search/:name", searchUser);
  *                 description: "Parol (kamida 8 ta belgi, harf va raqam)"
  *               birth_date:
  *                 type: string
- *                 pattern: "^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$"
- *                 example: "19-08-2011"
- *                 description: "Tug'ilgan sana (string, DD-MM-YYYY)"
+ *                 format: date
+ *                 nullable: true
+ *                 example: "2011-08-19"
+ *                 description: "Tug'ilgan sana (Date, YYYY-MM-DD)"
  *               is_active:
  *                 type: boolean
  *                 description: "Akkaunt faolmi"

@@ -238,6 +238,61 @@ const getOrdersByUser = async (req, res) => {
   }
 };
 
+const searchOrder = async (req, res) => {
+  try {
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });
+    }
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const [matchedUsers, matchedAddresses, matchedCoupons] = await Promise.all([
+      User.find({
+        $or: [
+          { first_name: { $regex: safeQuery, $options: "i" } },
+          { last_name: { $regex: safeQuery, $options: "i" } },
+          { email: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+      Address.find({
+        $or: [
+          { city: { $regex: safeQuery, $options: "i" } },
+          { district: { $regex: safeQuery, $options: "i" } },
+          { street: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+      Coupon.find({
+        code: { $regex: safeQuery, $options: "i" },
+      }).select("_id"),
+    ]);
+
+    const filters = [
+      { status: { $regex: safeQuery, $options: "i" } },
+      { user_id: { $in: matchedUsers.map((item) => item._id) } },
+      { address_id: { $in: matchedAddresses.map((item) => item._id) } },
+      { coupon_id: { $in: matchedCoupons.map((item) => item._id) } },
+    ];
+    if (mongoose.isValidObjectId(query)) {
+      filters.push({ user_id: query }, { address_id: query }, { coupon_id: query });
+    }
+
+    const result = await Order.find({ $or: filters })
+      .populate("user_id", "-password_hash")
+      .populate("address_id")
+      .populate("coupon_id");
+    if (result.length === 0) {
+      return res.status(404).json({ success: false, message: "Bunday buyurtma topilmadi" });
+    }
+    return res.json({ success: true, result });
+  } catch (error) {
+    console.error("Buyurtma qidirishda xatolik yuz berdi:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Serverda xatolik: Buyurtma qidirishda xatolik yuz berdi",
+    });
+  }
+};
+
 module.exports = {
   createOrder,
   getOrders,
@@ -245,4 +300,5 @@ module.exports = {
   updateOrder,
   deleteOrder,
   getOrdersByUser,
+  searchOrder,
 };

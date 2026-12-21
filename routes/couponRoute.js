@@ -112,6 +112,32 @@ coupons.get("/getById/:id", getCouponById);
 
 /**
  * @swagger
+ * /coupons/search:
+ *   get:
+ *     summary: "Kupon qidirish (query parametr)"
+ *     tags: [Coupons]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Qidiruv so'zi (code)"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+coupons.get("/search", searchCoupon);
+
+/**
+ * @swagger
  * /coupons/search/{name}:
  *   get:
  *     summary: "Kupon qidirish"

@@ -12,7 +12,7 @@ const orderSchema = new Schema({
   user_id: { type: Schema.Types.ObjectId, ref: "user", required: true },
   address_id: { type: Schema.Types.ObjectId, ref: "address", required: true },
   coupon_id: { type: Schema.Types.ObjectId, ref: "coupon" },
-  status: { type: String, trim: true, enum: ["pending","paid","shipped","delivered","cancelled"], maxlength: 20, default: "pending" },
+  status: { type: String, trim: true, enum: ["new","paid","shipped","delivered","cancelled"], maxlength: 20, default: "new" },
   total_amount: { type: Number, required: true, min: 0, max: MONEY_MAX, set: roundMoney },
   ordered_at: { type: Date, default: Date.now },
   delivered_at: { type: Date },

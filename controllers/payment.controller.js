@@ -176,10 +176,42 @@ const deletePayment = async (req, res) => {
   }
 };
 
+const searchPayment = async (req, res) => {
+  try {
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });
+    }
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const filters = [
+      { method: { $regex: safeQuery, $options: "i" } },
+      { status: { $regex: safeQuery, $options: "i" } },
+      { transaction_code: { $regex: safeQuery, $options: "i" } },
+    ];
+    if (mongoose.isValidObjectId(query)) {
+      filters.push({ order_id: query });
+    }
+
+    const result = await Payment.find({ $or: filters }).populate("order_id");
+    if (result.length === 0) {
+      return res.status(404).json({ success: false, message: "Bunday to'lov topilmadi" });
+    }
+    return res.json({ success: true, result });
+  } catch (error) {
+    console.error("To'lov qidirishda xatolik yuz berdi:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Serverda xatolik: To'lov qidirishda xatolik yuz berdi",
+    });
+  }
+};
+
 module.exports = {
   createPayment,
   getPayments,
   getPaymentById,
   updatePayment,
   deletePayment,
+  searchPayment,
 };

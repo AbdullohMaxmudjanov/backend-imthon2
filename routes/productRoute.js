@@ -114,6 +114,32 @@ products.get("/getById/:id", getProductById);
 
 /**
  * @swagger
+ * /products/search:
+ *   get:
+ *     summary: "Mahsulot qidirish (query parametr)"
+ *     tags: [Products]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Qidiruv so'zi (name, description)"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+products.get("/search", searchProduct);
+
+/**
+ * @swagger
  * /products/search/{name}:
  *   get:
  *     summary: "Mahsulot qidirish"

@@ -9,6 +9,7 @@ const {
   deleteProductTag,
   getProductTagsByProduct,
   getProductTagsByTag,
+  searchProductTag,
 } = require("../controllers/productTag.controller");
 
 /**
@@ -91,6 +92,58 @@ productTags.get("/getAll", getProductTags);
  */
 
 productTags.get("/getById/:id", getProductTagById);
+
+/**
+ * @swagger
+ * /product-tags/search:
+ *   get:
+ *     summary: "Mahsulot teglarini qidirish (query parametr)"
+ *     tags: [ProductTags]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Mahsulot nomi, teg nomi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+productTags.get("/search", searchProductTag);
+
+/**
+ * @swagger
+ * /product-tags/search/{name}:
+ *   get:
+ *     summary: "Mahsulot teglarini qidirish"
+ *     tags: [ProductTags]
+ *     parameters:
+ *       - in: path
+ *         name: name
+ *         description: "Mahsulot nomi, teg nomi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+productTags.get("/search/:name", searchProductTag);
 
 /**
  * @swagger

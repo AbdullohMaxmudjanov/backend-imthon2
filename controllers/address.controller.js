@@ -194,6 +194,36 @@ const getAddressesByUser = async (req, res) => {
   }
 };
 
+const searchAddress = async (req, res) => {
+  try {
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });
+    }
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const result = await Address.find({
+      $or: [
+        { city: { $regex: safeQuery, $options: "i" } },
+        { district: { $regex: safeQuery, $options: "i" } },
+        { street: { $regex: safeQuery, $options: "i" } },
+        { house_number: { $regex: safeQuery, $options: "i" } },
+        { postal_code: { $regex: safeQuery, $options: "i" } },
+      ],
+    }).populate("user_id", "-password_hash");
+    if (result.length === 0) {
+      return res.status(404).json({ success: false, message: "Bunday manzil topilmadi" });
+    }
+    return res.json({ success: true, result });
+  } catch (error) {
+    console.error("Manzil qidirishda xatolik yuz berdi:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Serverda xatolik: Manzil qidirishda xatolik yuz berdi",
+    });
+  }
+};
+
 module.exports = {
   createAddress,
   getAddresses,
@@ -201,4 +231,5 @@ module.exports = {
   updateAddress,
   deleteAddress,
   getAddressesByUser,
+  searchAddress,
 };

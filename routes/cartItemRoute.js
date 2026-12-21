@@ -9,6 +9,7 @@ const {
   deleteCartItem,
   getCartItemsByUser,
   deleteCartItemsByUser,
+  searchCartItem,
 } = require("../controllers/cartItem.controller");
 
 /**
@@ -95,6 +96,58 @@ cartItems.get("/getAll", getCartItems);
  */
 
 cartItems.get("/getById/:id", getCartItemById);
+
+/**
+ * @swagger
+ * /cart-items/search:
+ *   get:
+ *     summary: "Savat elementlarini qidirish (query parametr)"
+ *     tags: [CartItems]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Foydalanuvchi ismi/email, mahsulot nomi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+cartItems.get("/search", searchCartItem);
+
+/**
+ * @swagger
+ * /cart-items/search/{name}:
+ *   get:
+ *     summary: "Savat elementlarini qidirish"
+ *     tags: [CartItems]
+ *     parameters:
+ *       - in: path
+ *         name: name
+ *         description: "Foydalanuvchi ismi/email, mahsulot nomi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+cartItems.get("/search/:name", searchCartItem);
 
 /**
  * @swagger

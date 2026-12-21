@@ -29,16 +29,17 @@ const {
  *         application/json:
  *           schema:
  *             type: object
- *             required: [parent_id, name, slug]
+ *             required: [name, slug]
  *             example:
- *               parent_id: "65f1c2a4b8d9e0f123456789"
+ *               parent_id: null
  *               name: Telefonlar
  *               slug: telefonlar
  *             properties:
  *               parent_id:
  *                 type: string
- *                 example: "65f1c2a4b8d9e0f123456789"
- *                 description: "Foydalanuvchi ID si (user/_id, 24 belgili string)"
+ *                 nullable: true
+ *                 example: null
+ *                 description: "Ota kategoriya ID si (category/_id; ixtiyoriy, null bo'lishi mumkin)"
  *               name:
  *                 type: string
  *                 maxLength: 80
@@ -103,6 +104,32 @@ categories.get("/getById/:id", getCategoryById);
 
 /**
  * @swagger
+ * /categories/search:
+ *   get:
+ *     summary: "Kategoriya qidirish (query parametr)"
+ *     tags: [Categories]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Qidiruv so'zi (name, slug)"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+categories.get("/search", searchCategory);
+
+/**
+ * @swagger
  * /categories/search/{name}:
  *   get:
  *     summary: "Kategoriya qidirish"
@@ -149,7 +176,7 @@ categories.get("/search/:name", searchCategory);
  *                 type: string
  *                 nullable: true
  *                 example: null
- *                 description: "Foydalanuvchi ID si (24 belgili string: user/_id; ixtiyoriy: bo'sh qoldiring yoki null)"
+ *                 description: "Ota kategoriya ID si (category/_id; ixtiyoriy, null bo'lishi mumkin)"
  *               name:
  *                 type: string
  *                 maxLength: 80

@@ -8,6 +8,7 @@ const {
   updateOrder,
   deleteOrder,
   getOrdersByUser,
+  searchOrder,
 } = require("../controllers/order.controller");
 
 /**
@@ -43,7 +44,7 @@ const {
  *                 description: "Kupon ID si"
  *               status:
  *                 type: string
- *                 enum: [pending, paid, shipped, delivered, cancelled]
+ *                 enum: [new, paid, shipped, delivered, cancelled]
  *                 maxLength: 20
  *                 description: "Buyurtma holati"
  *               total_amount:
@@ -109,6 +110,58 @@ orders.get("/getById/:id", getOrderById);
 
 /**
  * @swagger
+ * /orders/search:
+ *   get:
+ *     summary: "Buyurtmalarni qidirish (query parametr)"
+ *     tags: [Orders]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Status, foydalanuvchi, manzil, kupon kodi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+orders.get("/search", searchOrder);
+
+/**
+ * @swagger
+ * /orders/search/{name}:
+ *   get:
+ *     summary: "Buyurtmalarni qidirish"
+ *     tags: [Orders]
+ *     parameters:
+ *       - in: path
+ *         name: name
+ *         description: "Status, foydalanuvchi, manzil, kupon kodi yoki ID"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+orders.get("/search/:name", searchOrder);
+
+/**
+ * @swagger
  * /orders/getByUser/{userId}:
  *   get:
  *     summary: "Foydalanuvchining buyurtmalarini olish"
@@ -163,7 +216,7 @@ orders.get("/getByUser/:userId", getOrdersByUser);
  *                 description: "Kupon ID si"
  *               status:
  *                 type: string
- *                 enum: [pending, paid, shipped, delivered, cancelled]
+ *                 enum: [new, paid, shipped, delivered, cancelled]
  *                 maxLength: 20
  *                 description: "Buyurtma holati"
  *               total_amount:

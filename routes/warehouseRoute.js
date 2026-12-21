@@ -101,6 +101,32 @@ warehouses.get("/getById/:id", getWarehouseById);
 
 /**
  * @swagger
+ * /warehouses/search:
+ *   get:
+ *     summary: "Tavar qidirish (query parametr)"
+ *     tags: [Warehouses]
+ *     parameters:
+ *       - in: query
+ *         name: query
+ *         description: "Qidiruv so'zi (name, city)"
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: "Natijalar qaytarildi"
+ *       '400':
+ *         description: "Noto'g'ri qidiruv so'rovi"
+ *       '404':
+ *         description: "Hech narsa topilmadi"
+ *       '500':
+ *         description: "Ichki server xatosi"
+ */
+
+warehouses.get("/search", searchWarehouse);
+
+/**
+ * @swagger
  * /warehouses/search/{name}:
  *   get:
  *     summary: "Tavar qidirish"

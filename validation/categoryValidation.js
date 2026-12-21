@@ -4,28 +4,33 @@ const parentIdField = Joi.string()
   .hex()
   .length(24)
   .optional()
-  .allow(null, "")
-  .empty("");
-
-const requiredParentIdField = Joi.string()
-  .hex()
-  .length(24)
-  .required()
+  .allow(null)
+  .empty("")
+  .default(null)
   .messages({
-    "string.empty": "parent_id bo'sh bo'lmasligi kerak",
     "string.hexOnly": "parent_id faqat hexadecimal belgilardan iborat bo'lishi kerak",
     "string.length": "parent_id 24 belgili bo'lishi kerak",
-    "any.required": "parent_id kiritilishi shart",
+  });
+
+const updateParentIdField = Joi.string()
+  .hex()
+  .length(24)
+  .optional()
+  .allow(null)
+  .empty("")
+  .messages({
+    "string.hexOnly": "parent_id faqat hexadecimal belgilardan iborat bo'lishi kerak",
+    "string.length": "parent_id 24 belgili bo'lishi kerak",
   });
 
 const categoryValidationSchema = Joi.object({
-  parent_id: requiredParentIdField,
+  parent_id: parentIdField,
   name: Joi.string().trim().max(80).required(),
   slug: Joi.string().trim().max(80).required(),
 });
 
 const updateCategoryValidationSchema = Joi.object({
-  parent_id: parentIdField,
+  parent_id: updateParentIdField,
   name: Joi.string().trim().max(80).optional(),
   slug: Joi.string().trim().max(80).optional(),
 })

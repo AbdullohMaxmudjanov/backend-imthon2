@@ -1,39 +1,18 @@
 # Internet-do'kon backend (15 modul)
 
-Express + MongoDB (Mongoose) + Joi + JWT + Swagger. Tuzilma `backend.zip` dagi loyiha bilan bir xil.
+Express + MongoDB (Mongoose) + Joi + JWT + Swagger.
 
 ## Ishga tushirish
 
 ```bash
 npm install
-cp .env.example .env   # MONGO_URL va JWT_SECRET ni to'ldiring
+# .env faylida MONGO_URL va JWT_SECRET ni to'ldiring
 npm run dev
 ```
 
 Swagger: http://localhost:3000/api-docs
 
-## Netlify’ga joylash
-
-Loyiha Netlify Functions (`serverless-http`) orqali ishlaydi: barcha so‘rovlar
-`/.netlify/functions/api` ga yuboriladi, `/api-docs` ham shu yerda ishga tushadi.
-
-1. Netlify’da **Add new site → Import an existing project** va GitHub’dagi
-   `backend-imthon2` repo’sini tanlang. `netlify.toml` sozlamalari o‘zidan o‘qiladi.
-2. **Site configuration → Environment variables** orqali qo‘shing:
-   - `MONGO_URL` — MongoDB Atlas ulanish satri
-   - `JWT_SECRET` — uzun tasodifiy kalit
-   - `CORS_ORIGINS` — (ixtiyoriy) frontend domenlari, vergil bilan ajratiladi;
-     `*` barcha domenlarga ruxsat beradi
-3. MongoDB Atlas → **Network Access** da IP whitelist’ga `0.0.0.0/0` qo‘shing
-   (Netlify function’lari AWS IP’laridan chiqadi).
-4. Deploy tugallangach sayt manzili `/api-docs` ni oching.
-
-Eslatma: Netlify’ning bepul rejasida function vaqti cheklangan (~10 s).
-MongoDB ulanishini function ishlatgan holda qayta ishlatamiz (cold start’dan keyin tez).
-Agar uzoq so‘rovlar uchun 503 chiqsa, rejani yangilang yoki doimiy server
-(Render/Railway) ga o‘ting.
-
-Swagger hujjatlarini yangilash uchun (route izohlari o‘zgarganda):
+Swagger hujjatlarini yangilash uchun (route izohlari o'zgarganda):
 
 ```bash
 npm run swagger
@@ -42,19 +21,20 @@ npm run swagger
 ## Papka tuzilmasi
 
 ```
-index.js                    (mahalliy ishga tushirish)
-app.js                      (Express app, serverless va mahalliy uchun umumiy)
-db.js                       (MongoDB ulanishini qayta ishlatish)
-netlify/functions/api.js    (Netlify function)
-netlify.toml
-public/index.html
+index.js                    (Express server va MongoDB ulanishi)
 swagger.json                (oldindan yaratilgan API hujjati)
 scripts/generate-swagger.js
 model/        *Schema.js        (Mongoose sxemalari)
-validation/   *Validation.js    (Joi)
-controllers/  *.controller.js
-routes/       *Route.js         (Swagger izohlari shu yerda)
+validation/   *Validation.js    (Joi validatsiya)
+controllers/  *.controller.js   (biznes logika)
+routes/       *Route.js         (Swagger izohlari va route'lar)
 ```
+
+## Qidiruv (search)
+
+Barcha 15 modul ikkala usulni qo'llab-quvvatlaydi:
+- Query parametr: `GET /<modul>/search?query=...`
+- Path parametr: `GET /<modul>/search/:name`
 
 ## Endpointlar
 
@@ -66,6 +46,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/users/login` | Tizimga kirish (JWT token olish) |
 | GET | `/users/getAll` | Barcha foydalanuvchilarni olish |
 | GET | `/users/getById/:id` | Foydalanuvchini ID bo'yicha olish |
+| GET | `/users/search?query=...` | Foydalanuvchilarni qidirish (query) |
+| GET | `/users/search/:name` | Foydalanuvchilarni qidirish (path) |
 | PUT | `/users/updateById/:id` | Foydalanuvchini yangilash (kamida bitta maydon) |
 | DELETE | `/users/deleteById/:id` | Foydalanuvchini o'chirish |
 
@@ -76,7 +58,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/categories/create` | Yangi kategoriya qo'shish |
 | GET | `/categories/getAll` | Barcha kategoriyalarni olish |
 | GET | `/categories/getById/:id` | Kategoriyani ID bo'yicha olish |
-| GET | `/categories/search/:name` | Kategoriya qidirish |
+| GET | `/categories/search?query=...` | Kategoriya qidirish (query) |
+| GET | `/categories/search/:name` | Kategoriya qidirish (path) |
 | PUT | `/categories/updateById/:id` | Kategoriyani yangilash (kamida bitta maydon) |
 | DELETE | `/categories/deleteById/:id` | Kategoriyani o'chirish |
 
@@ -87,7 +70,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/brands/create` | Yangi brend qo'shish |
 | GET | `/brands/getAll` | Barcha brendlarni olish |
 | GET | `/brands/getById/:id` | Brendni ID bo'yicha olish |
-| GET | `/brands/search/:name` | Brend qidirish |
+| GET | `/brands/search?query=...` | Brend qidirish (query) |
+| GET | `/brands/search/:name` | Brend qidirish (path) |
 | PUT | `/brands/updateById/:id` | Brendni yangilash (kamida bitta maydon) |
 | DELETE | `/brands/deleteById/:id` | Brendni o'chirish |
 
@@ -98,7 +82,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/products/create` | Yangi mahsulot qo'shish |
 | GET | `/products/getAll` | Barcha mahsulotlarni olish |
 | GET | `/products/getById/:id` | Mahsulotni ID bo'yicha olish |
-| GET | `/products/search/:name` | Mahsulot qidirish |
+| GET | `/products/search?query=...` | Mahsulot qidirish (query) |
+| GET | `/products/search/:name` | Mahsulot qidirish (path) |
 | GET | `/products/getByCategory/:categoryId` | Kategoriya bo'yicha mahsulotlarni olish |
 | GET | `/products/getByBrand/:brandId` | Brend bo'yicha mahsulotlarni olish |
 | PUT | `/products/updateById/:id` | Mahsulotni yangilash (kamida bitta maydon) |
@@ -111,6 +96,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/addresses/create` | Yangi manzil qo'shish |
 | GET | `/addresses/getAll` | Barcha manzillarni olish |
 | GET | `/addresses/getById/:id` | Manzilni ID bo'yicha olish |
+| GET | `/addresses/search?query=...` | Manzil qidirish (query) |
+| GET | `/addresses/search/:name` | Manzil qidirish (path) |
 | GET | `/addresses/getByUser/:userId` | Foydalanuvchining manzillarini olish |
 | PUT | `/addresses/updateById/:id` | Manzilni yangilash (kamida bitta maydon) |
 | DELETE | `/addresses/deleteById/:id` | Manzilni o'chirish |
@@ -122,7 +109,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/coupons/create` | Yangi kupon qo'shish |
 | GET | `/coupons/getAll` | Barcha kuponlarni olish |
 | GET | `/coupons/getById/:id` | Kuponni ID bo'yicha olish |
-| GET | `/coupons/search/:name` | Kupon qidirish |
+| GET | `/coupons/search?query=...` | Kupon qidirish (query) |
+| GET | `/coupons/search/:name` | Kupon qidirish (path) |
 | PUT | `/coupons/updateById/:id` | Kuponni yangilash (kamida bitta maydon) |
 | DELETE | `/coupons/deleteById/:id` | Kuponni o'chirish |
 
@@ -133,6 +121,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/orders/create` | Yangi buyurtma qo'shish |
 | GET | `/orders/getAll` | Barcha buyurtmalarni olish |
 | GET | `/orders/getById/:id` | Buyurtmani ID bo'yicha olish |
+| GET | `/orders/search?query=...` | Buyurtmalarni qidirish (query) |
+| GET | `/orders/search/:name` | Buyurtmalarni qidirish (path) |
 | GET | `/orders/getByUser/:userId` | Foydalanuvchining buyurtmalarini olish |
 | PUT | `/orders/updateById/:id` | Buyurtmani yangilash (kamida bitta maydon) |
 | DELETE | `/orders/deleteById/:id` | Buyurtmani o'chirish |
@@ -144,6 +134,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/order-items/create` | Yangi buyurtma elementi qo'shish |
 | GET | `/order-items/getAll` | Barcha buyurtma elementlarini olish |
 | GET | `/order-items/getById/:id` | Buyurtma elementini ID bo'yicha olish |
+| GET | `/order-items/search?query=...` | Buyurtma elementlarini qidirish (query) |
+| GET | `/order-items/search/:name` | Buyurtma elementlarini qidirish (path) |
 | GET | `/order-items/getByOrder/:orderId` | Buyurtma bo'yicha elementlarni olish |
 | GET | `/order-items/getByProduct/:productId` | Mahsulot bo'yicha elementlarni olish |
 | PUT | `/order-items/updateById/:id` | Buyurtma elementini yangilash (kamida bitta maydon) |
@@ -156,6 +148,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/cart-items/create` | Yangi savat elementi qo'shish |
 | GET | `/cart-items/getAll` | Barcha savat elementlarini olish |
 | GET | `/cart-items/getById/:id` | Savat elementini ID bo'yicha olish |
+| GET | `/cart-items/search?query=...` | Savat elementlarini qidirish (query) |
+| GET | `/cart-items/search/:name` | Savat elementlarini qidirish (path) |
 | GET | `/cart-items/getByUser/:userId` | Foydalanuvchi savatini olish |
 | DELETE | `/cart-items/clearByUser/:userId` | Foydalanuvchi savatini tozalash |
 | PUT | `/cart-items/updateById/:id` | Savat elementini yangilash (kamida bitta maydon) |
@@ -168,7 +162,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/warehouses/create` | Yangi ombor qo'shish |
 | GET | `/warehouses/getAll` | Barcha omborlarni olish |
 | GET | `/warehouses/getById/:id` | Omborni ID bo'yicha olish |
-| GET | `/warehouses/search/:name` | Ombor qidirish |
+| GET | `/warehouses/search?query=...` | Ombor qidirish (query) |
+| GET | `/warehouses/search/:name` | Ombor qidirish (path) |
 | PUT | `/warehouses/updateById/:id` | Omborni yangilash (kamida bitta maydon) |
 | DELETE | `/warehouses/deleteById/:id` | Omborni o'chirish |
 
@@ -179,6 +174,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/inventory/create` | Yangi zaxira qo'shish |
 | GET | `/inventory/getAll` | Barcha zaxiralarni olish |
 | GET | `/inventory/getById/:id` | Zaxirani ID bo'yicha olish |
+| GET | `/inventory/search?query=...` | Zaxiralarni qidirish (query) |
+| GET | `/inventory/search/:name` | Zaxiralarni qidirish (path) |
 | GET | `/inventory/getByProduct/:productId` | Mahsulot zaxirasini omborlar bo'yicha olish |
 | GET | `/inventory/getByWarehouse/:warehouseId` | Ombordagi zaxiralarni olish |
 | PUT | `/inventory/updateById/:id` | Zaxirani yangilash (kamida bitta maydon) |
@@ -191,7 +188,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/tags/create` | Yangi teg qo'shish |
 | GET | `/tags/getAll` | Barcha teglarni olish |
 | GET | `/tags/getById/:id` | Tegni ID bo'yicha olish |
-| GET | `/tags/search/:name` | Teg qidirish |
+| GET | `/tags/search?query=...` | Teg qidirish (query) |
+| GET | `/tags/search/:name` | Teg qidirish (path) |
 | PUT | `/tags/updateById/:id` | Tegni yangilash (kamida bitta maydon) |
 | DELETE | `/tags/deleteById/:id` | Tegni o'chirish |
 
@@ -202,6 +200,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/product-tags/create` | Yangi mahsulot tegi qo'shish |
 | GET | `/product-tags/getAll` | Barcha mahsulot teglarini olish |
 | GET | `/product-tags/getById/:id` | Mahsulot tegini ID bo'yicha olish |
+| GET | `/product-tags/search?query=...` | Mahsulot teglarini qidirish (query) |
+| GET | `/product-tags/search/:name` | Mahsulot teglarini qidirish (path) |
 | GET | `/product-tags/getByProduct/:productId` | Mahsulot teglarini olish |
 | GET | `/product-tags/getByTag/:tagId` | Teg bo'yicha mahsulotlarni olish |
 | PUT | `/product-tags/updateById/:id` | Mahsulot tegini yangilash (kamida bitta maydon) |
@@ -214,6 +214,8 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/reviews/create` | Yangi sharh qo'shish |
 | GET | `/reviews/getAll` | Barcha sharhlarni olish |
 | GET | `/reviews/getById/:id` | Sharhni ID bo'yicha olish |
+| GET | `/reviews/search?query=...` | Sharhlarni qidirish (query) |
+| GET | `/reviews/search/:name` | Sharhlarni qidirish (path) |
 | GET | `/reviews/getByProduct/:productId` | Mahsulot sharhlarini olish |
 | GET | `/reviews/getByUser/:userId` | Foydalanuvchi sharhlarini olish |
 | PUT | `/reviews/updateById/:id` | Sharhni yangilash (kamida bitta maydon) |
@@ -226,5 +228,7 @@ routes/       *Route.js         (Swagger izohlari shu yerda)
 | POST | `/payments/create` | Yangi to'lov qo'shish |
 | GET | `/payments/getAll` | Barcha to'lovlarni olish |
 | GET | `/payments/getById/:id` | To'lovni ID bo'yicha olish |
+| GET | `/payments/search?query=...` | To'lovlarni qidirish (query) |
+| GET | `/payments/search/:name` | To'lovlarni qidirish (path) |
 | PUT | `/payments/updateById/:id` | To'lovni yangilash (kamida bitta maydon) |
 | DELETE | `/payments/deleteById/:id` | To'lovni o'chirish |

@@ -236,6 +236,53 @@ const getInventoriesByWarehouse = async (req, res) => {
   }
 };
 
+const searchInventory = async (req, res) => {
+  try {
+    const rawQuery = req.query.query ?? req.params.name;
+    const query = typeof rawQuery === "string" ? rawQuery.trim() : "";
+    if (!query) {
+      return res.status(400).json({ success: false, message: "Noto'g'ri qidiruv so'rovi" });
+    }
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const [matchedProducts, matchedWarehouses] = await Promise.all([
+      Product.find({
+        $or: [
+          { name: { $regex: safeQuery, $options: "i" } },
+          { description: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+      Warehouse.find({
+        $or: [
+          { name: { $regex: safeQuery, $options: "i" } },
+          { city: { $regex: safeQuery, $options: "i" } },
+        ],
+      }).select("_id"),
+    ]);
+
+    const filters = [
+      { product_id: { $in: matchedProducts.map((item) => item._id) } },
+      { warehouse_id: { $in: matchedWarehouses.map((item) => item._id) } },
+    ];
+    if (mongoose.isValidObjectId(query)) {
+      filters.push({ product_id: query }, { warehouse_id: query });
+    }
+
+    const result = await Inventory.find({ $or: filters })
+      .populate("product_id")
+      .populate("warehouse_id");
+    if (result.length === 0) {
+      return res.status(404).json({ success: false, message: "Bunday zaxira topilmadi" });
+    }
+    return res.json({ success: true, result });
+  } catch (error) {
+    console.error("Zaxira qidirishda xatolik yuz berdi:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Serverda xatolik: Zaxira qidirishda xatolik yuz berdi",
+    });
+  }
+};
+
 module.exports = {
   createInventory,
   getInventories,
@@ -244,4 +291,5 @@ module.exports = {
   deleteInventory,
   getInventoriesByProduct,
   getInventoriesByWarehouse,
+  searchInventory,
 };
