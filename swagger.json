@@ -2886,11 +2886,16 @@
                   "name",
                   "slug"
                 ],
+                "example": {
+                  "name": "Telefonlar",
+                  "slug": "telefonlar"
+                },
                 "properties": {
                   "parent_id": {
                     "type": "string",
                     "nullable": true,
-                    "description": "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
+                    "example": null,
+                    "description": "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring, null yoki getAll dan olingan _id)"
                   },
                   "name": {
                     "type": "string",
@@ -3029,7 +3034,8 @@
                   "parent_id": {
                     "type": "string",
                     "nullable": true,
-                    "description": "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
+                    "example": null,
+                    "description": "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring, null yoki getAll dan olingan _id)"
                   },
                   "name": {
                     "type": "string",

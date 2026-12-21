@@ -30,11 +30,15 @@ const {
  *           schema:
  *             type: object
  *             required: [name, slug]
+ *             example:
+ *               name: Telefonlar
+ *               slug: telefonlar
  *             properties:
  *               parent_id:
  *                 type: string
  *                 nullable: true
- *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
+ *                 example: null
+ *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring, null yoki getAll dan olingan _id)"
  *               name:
  *                 type: string
  *                 maxLength: 80
@@ -144,7 +148,8 @@ categories.get("/search/:name", searchCategory);
  *               parent_id:
  *                 type: string
  *                 nullable: true
- *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring yoki null)"
+ *                 example: null
+ *                 description: "Ota kategoriya ID si (ixtiyoriy: bo'sh qoldiring, null yoki getAll dan olingan _id)"
  *               name:
  *                 type: string
  *                 maxLength: 80
