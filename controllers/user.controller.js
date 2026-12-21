@@ -1,7 +1,7 @@
-const mongoose = require("mongoose");
+﻿const mongoose = require("mongoose");
+const { User } = require("../model/userSchema");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const { User } = require("../model/userSchema");
 
 const postRegister = async (req, res) => {
   try {
@@ -16,30 +16,23 @@ const postRegister = async (req, res) => {
       });
     }
 
-    const password_hash = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new User({
       first_name,
       last_name,
       email,
       phone_number,
-      password_hash,
+      password_hash: hashedPassword,
       birth_date,
       is_active,
     });
     await newUser.save();
-
     return res.status(201).json({
       success: true,
       message: "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi",
     });
   } catch (error) {
     console.error("Foydalanuvchi ro'yxatdan o'tishda xatolik:", error);
-    if (error.code === 11000) {
-      return res.status(409).json({
-        success: false,
-        message: "Bunday ma'lumot allaqachon mavjud",
-      });
-    }
     return res.status(500).json({
       success: false,
       message: "Serverda xatolik: Ro'yxatdan o'tishda xato yuz berdi",
@@ -98,7 +91,7 @@ const deleteUser = async (req, res) => {
     res.json({ message: "user deleted succsessfuly", deletedUser: deletedUserData });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: "INternal Server Error" });
   }
 };
 
@@ -139,9 +132,6 @@ const updateUser = async (req, res) => {
     res.json({ message: "User updated successfully", updatedUser });
   } catch (error) {
     console.error(error);
-    if (error.code === 11000) {
-      return res.status(409).json({ message: "Bunday ma'lumot allaqachon mavjud" });
-    }
     res.status(500).json({ message: "Internal server error" });
   }
 };
