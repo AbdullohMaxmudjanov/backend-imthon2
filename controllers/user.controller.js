@@ -43,6 +43,12 @@ const postRegister = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi",
+      user: {
+        _id: newUser._id,
+        first_name: newUser.first_name,
+        last_name: newUser.last_name,
+        email: newUser.email,
+      },
     });
   } catch (error) {
     console.error("Foydalanuvchi ro'yxatdan o'tishda xatolik:", error);
