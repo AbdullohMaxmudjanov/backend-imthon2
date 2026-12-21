@@ -29,16 +29,16 @@ const {
  *         application/json:
  *           schema:
  *             type: object
- *             required: [name, slug]
+ *             required: [parent_id, name, slug]
  *             example:
+ *               parent_id: "65f1c2a4b8d9e0f123456789"
  *               name: Telefonlar
  *               slug: telefonlar
  *             properties:
  *               parent_id:
  *                 type: string
- *                 nullable: true
- *                 example: null
- *                 description: "Foydalanuvchi ID si (24 belgili string: user/_id; ixtiyoriy: bo'sh qoldiring yoki null)"
+ *                 example: "65f1c2a4b8d9e0f123456789"
+ *                 description: "Foydalanuvchi ID si (user/_id, 24 belgili string)"
  *               name:
  *                 type: string
  *                 maxLength: 80
