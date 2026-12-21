@@ -3,9 +3,9 @@ const { Category } = require("../model/categorySchema");
 const { categoryValidationSchema, updateCategoryValidationSchema } = require("../validation/categoryValidation");
 
 const hasCategoryCycle = async (categoryId, nextParentId) => {
-  const targetId = String(categoryId);
+  const targetId = String(categoryId).toLowerCase();
   const visited = new Set([targetId]);
-  let currentId = String(nextParentId);
+  let currentId = String(nextParentId).toLowerCase();
 
   while (currentId) {
     if (visited.has(currentId)) {
@@ -16,7 +16,7 @@ const hasCategoryCycle = async (categoryId, nextParentId) => {
     if (!parent || !parent.parent_id) {
       return false;
     }
-    currentId = String(parent.parent_id);
+    currentId = String(parent.parent_id).toLowerCase();
   }
   return false;
 };
@@ -126,7 +126,7 @@ const updateCategory = async (req, res) => {
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({ success: false, message: "Noto'g'ri ID formati" });
     }
-    if (req.body.parent_id && String(req.body.parent_id) === String(id)) {
+    if (req.body.parent_id && String(req.body.parent_id).toLowerCase() === String(id).toLowerCase()) {
       return res.status(400).json({
         success: false,
         message: "Kategoriya o'ziga ota kategoriya bo'la olmaydi",
